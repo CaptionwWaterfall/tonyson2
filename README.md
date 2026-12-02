@@ -1,6 +1,10 @@
 # 托尼生2｜试玩规则说明书
 
-**在 6×6 棋盘上召唤部队，把敌方基地的 20 点体力打到 0 即获胜。** 打开 [托尼生2.html](../托尼生2.html)，选择己方卡组、对手卡组和 AI 难度。
+下载最新版本的托尼生2-demo.zip，解压后打开托尼生2.html。
+
+**[下载托尼生2 Demo 压缩包](https://github.com/CaptionwWaterfall/tonyson2/raw/refs/heads/main/%E6%89%98%E5%B0%BC%E7%94%9F2-demo.zip)**，解压后用 Chrome 或 Edge 打开 `托尼生2.html`。
+
+**在 6×6 棋盘上召唤部队，把敌方基地的 20 点体力打到 0 即获胜。** 打开 [托尼生2.html](./托尼生2.html)，选择己方卡组、对手卡组和 AI 难度。
 
 ## 1. 开局与回合
 
