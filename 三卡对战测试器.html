@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>三卡对战测试器 · 6×6</title>
+  <style>:root{color-scheme:dark;--bg:#111615;--panel:#171e1c;--tile:#202925;--tile-b:#252525;--line:#35413b;--text:#e9eeeb;--muted:#9aaba2;--a:#75d9bd;--b:#e8a49f;--accent:#49b999;--font:Inter,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;--mono:"SF Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 var(--font)}button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);padding:9px 12px;cursor:pointer;transition:background .13s,border-color .13s}button:hover:not(:disabled){background:#28352e;border-color:#5d7568}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:3px}[hidden]{display:none!important}h1,h2,p{margin:0}h1{font-size:18px;letter-spacing:.03em;font-weight:650}h2{font-size:13px;font-weight:650;letter-spacing:.07em}.micro{font-size:11px;color:var(--muted)}.primary{background:var(--accent);color:#0a241b;border-color:var(--accent);font-weight:650}.primary:hover:not(:disabled){background:#75d9bd;border-color:#75d9bd}.secondary{background:#273d33;border-color:#3d6956}.topbar{height:86px;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #4b6c5c;color:var(--a);font-size:25px}.brand p{font-size:11px;color:var(--muted);margin-top:3px}.toolbar{display:flex;align-items:center;gap:10px}.compact-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}select{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:9px 8px}.toolbar .primary{min-width:132px}.toolbar .primary span{margin-left:12px}
+.workspace{max-width:1600px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr) 244px;gap:20px;padding:20px 24px 12px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 14px;border-bottom:1px solid var(--line)}.templates{padding:10px;display:flex;flex-direction:column;gap:7px;max-height:340px;overflow:auto}.template{position:relative;display:grid;grid-template-columns:34px 1fr;gap:10px;text-align:left;padding:12px 10px;min-height:78px;width:100%;background:#1b2420}.template.selected{border-color:var(--a);background:#223b30;box-shadow:inset 3px 0 var(--a)}.template-icon{color:var(--muted);align-self:center}.template.selected .template-icon{color:var(--a)}.template-icon svg{width:32px;height:32px}.template-title{font-size:13px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:5px}.template-values{display:flex;gap:8px;margin-top:6px;font:10px/1.5 var(--mono);color:var(--muted);flex-wrap:wrap}.template-values b{color:var(--text);font-weight:500}.cost{font-size:10px;color:var(--muted);font-weight:400}.cost-token{display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:var(--a);margin-right:3px;vertical-align:middle}.custom-indicator{display:inline-block;color:var(--a);font-size:10px;font-weight:400}.palette-tools{padding:10px;display:flex;flex-direction:column;gap:7px}.palette-tools button,.library-bottom button{font-size:11px;padding:8px}.button-pair{display:flex;gap:7px}.button-pair>*{flex:1;min-width:0}.library-bottom{padding:12px 10px;border-top:1px solid var(--line)}.library-bottom p{padding:9px 2px 0;line-height:1.6}
+.arena-panel{min-width:0}.armies{display:flex;align-items:center;justify-content:space-between;padding:4px 0 14px;gap:6px}.army{display:flex;align-items:center;gap:7px;min-width:0}.army strong{font-size:13px;white-space:nowrap}.army>span:not(.team-dot){font-size:11px;color:var(--muted)}.team-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}.a,.a-text,.a-dot{color:var(--a)}.b,.b-text,.b-dot{color:var(--b)}.round-status{font:11px var(--mono);color:var(--muted);text-align:center;white-space:nowrap}.board-shell{position:relative;width:min(100%,calc((100svh - 248px)*1.333333));margin:0 auto;padding-top:22px}.column-labels{position:absolute;top:0;width:100%;display:grid;grid-template-columns:repeat(8,1fr);font:10px var(--mono);color:var(--muted);text-align:center}.board{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:8/6;border:1px solid #59655e;border-radius:2px;background:var(--line);gap:1px;overflow:hidden}.board:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #748078;z-index:1;pointer-events:none}.cell{position:relative;border:0;border-radius:0;padding:0;background:var(--tile);color:var(--a);display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;isolation:isolate;touch-action:manipulation}.cell.side-1{background:var(--tile-b);color:var(--b)}.cell:hover:not(:disabled){background:#2e3c34;border:0}.cell.side-1:hover:not(:disabled){background:#363130}.cell:focus-visible{outline:2px solid var(--a);outline-offset:-3px;z-index:3}.cell.selected{box-shadow:inset 0 0 0 2px currentColor;z-index:2}.cell.drop-target{box-shadow:inset 0 0 0 2px var(--a)}.cell.reach-move:before,.cell.reach-attack:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:#49b99925}.cell.reach-attack:before{background:#e8a49f30}.cell-coordinate{position:absolute;top:3px;left:4px;font:8px var(--mono);color:#82968a;opacity:.7;pointer-events:none}.cell.side-1 .cell-coordinate{color:#9d8f8d}.piece{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:86%;height:88%;pointer-events:none}.piece-main{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:0}.piece svg{width:clamp(21px,3.4vw,39px);height:clamp(21px,3.4vw,39px)}.piece-value{font:600 clamp(10px,1.2vw,15px)/1 var(--mono);color:var(--text)}.piece-name{font-size:9px;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;line-height:1.1}.hp-track{height:4px;border-radius:2px;background:#050b0780;width:72%;margin-top:5px;overflow:hidden}.hp-fill{height:100%;background:currentColor;transition:width .15s}.piece-stats{font:8px/1.5 var(--mono);color:var(--muted);margin-top:3px;white-space:nowrap}.acted .piece svg{opacity:.6}.preview-piece{opacity:.18}.cell:not(:hover) .preview-piece{visibility:hidden}.fx{position:absolute;left:0;top:22px;width:100%;height:calc(100% - 22px);pointer-events:none;z-index:5;overflow:visible}.fx line{stroke-width:4;stroke-linecap:round}.damage-float{font:600 28px var(--mono);fill:var(--text);paint-order:stroke;stroke:#121a16;stroke-width:3;animation:float-up .48s ease-out forwards}.fx-hit{animation:ray-fade .2s ease-out forwards}.fx-circle{fill:none;stroke-width:2;animation:ray-fade .4s forwards}.cell.hit .piece{animation:hit-shake .22s}.cell.dead-flash{animation:death-flash .35s}.cell.moving .piece{animation:arrive .15s ease-out}.arena-caption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:11px;color:var(--muted)}.board-size{font:11px var(--mono);white-space:nowrap}.notice{margin-top:8px;min-height:26px;color:var(--a);font-size:12px}.notice.error{color:var(--b)}.battle-controls{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}.battle-controls button{font-size:11px;padding:7px 10px}.result-summary{font-size:12px;color:var(--a);margin-left:auto}.replay-bar{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.replay-bar input{min-width:0;flex:1;accent-color:var(--a)}.replay-bar button{padding:4px 8px;font-size:10px}.replay-bar span{white-space:nowrap;min-width:56px;text-align:right}.rules-note{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}.rules-note summary{cursor:pointer;width:fit-content}.rules-note p{margin-top:8px;line-height:1.8}
+.inspector form{padding:13px;display:flex;flex-direction:column;gap:9px}.field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted)}.field input{width:100%;background:#111a15;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:8px 9px;min-width:0}.field input:disabled{opacity:.65}.stat-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat-fields .field input{font:14px var(--mono)}.formula-box{padding:10px;border:1px solid var(--line);border-radius:5px;margin:2px 0;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}.formula-box output{font:600 16px var(--mono);color:var(--a)}.formula-box small{grid-column:1/-1;color:var(--muted);font-size:9px;line-height:1.7}.inspector form button{padding:8px;font-size:11px}.editor-note{line-height:1.7;margin-top:2px}.report-heading{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px}.battle-totals{display:flex;gap:15px;padding:10px 13px;border-bottom:1px solid var(--line)}.battle-totals>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;font-size:11px}.battle-totals strong{font:16px var(--mono)}.log{margin:0;padding:0;list-style:none;max-height:190px;overflow:auto;scroll-behavior:smooth}.combat-mode .log{max-height:calc(100svh - 260px);min-height:300px}.log li{padding:10px 13px;border-bottom:1px solid #2a352f;font-size:11px;line-height:1.7}.log li small{font:9px var(--mono);color:var(--muted);display:block}.log .empty-log{color:var(--muted);padding:18px 13px;font-size:11px}.log .turn-entry{background:#202a24;color:var(--muted);padding:6px 13px;font-size:10px}.log-download{width:calc(100% - 20px);margin:10px;font-size:11px}.footer{max-width:1600px;margin:auto;display:flex;justify-content:space-between;padding:10px 24px 16px;color:var(--muted);font-size:10px;gap:10px}.footer .team-dot{margin-right:5px}.footer-divider{padding:0 8px}
+@keyframes float-up{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-25px)}}@keyframes ray-fade{0%{opacity:1}100%{opacity:0}}@keyframes hit-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}@keyframes death-flash{0%{background:#e8a49f55}100%{background:var(--tile)}}@keyframes arrive{from{transform:scale(.88);opacity:.5}to{transform:scale(1);opacity:1}}
+@media(min-width:1700px){.workspace{grid-template-columns:224px minmax(0,1fr) 264px}.board-shell{width:min(100%,calc((100svh - 252px)*1.333333))}}
+@media(max-width:1080px){.workspace{grid-template-columns:180px minmax(0,1fr);gap:15px;padding:18px}.inspector{grid-column:1/-1;display:grid;grid-template-columns:260px 1fr}.inspector #editor{grid-row:1/5;border-right:1px solid var(--line)}.inspector .report-heading{border-top:0}.inspector .log{max-height:360px}.combat-mode.inspector{display:block}.combat-mode .log{max-height:300px;min-height:140px}.board-shell{width:100%}.footer{padding-left:18px;padding-right:18px}.template-values{gap:5px}}
+@media(max-width:700px){.topbar{height:auto;min-height:114px;padding:16px;flex-wrap:wrap;gap:14px}.brand h1{font-size:17px}.toolbar{width:100%;justify-content:space-between;gap:8px}.toolbar .primary{min-width:124px}.compact-control{font-size:11px}.compact-control select{padding:8px 4px}.workspace{display:flex;flex-direction:column;padding:14px 12px;gap:14px}.palette{width:100%}.palette .panel-heading{padding:10px 12px}.templates{flex-direction:row;max-height:150px;overflow-x:auto;padding:8px;gap:6px}.template{min-width:140px;width:140px;min-height:76px;grid-template-columns:24px 1fr;padding:8px;gap:6px}.template-icon svg{width:23px;height:23px}.template-title{font-size:12px;flex-wrap:wrap;gap:3px}.template-values{font-size:9px}.palette-tools{display:flex;flex-direction:row;flex-wrap:wrap;padding:8px;gap:6px}.palette-tools>button{flex:1;min-width:110px}.palette-tools .button-pair{flex:1;min-width:130px}.library-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px}.library-bottom p{padding:0;max-width:160px;font-size:9px}.library-bottom button{padding:6px;font-size:10px}.arena-panel{width:100%}.armies{padding-bottom:10px}.army{gap:5px}.army>span:not(.team-dot){font-size:10px}.round-status{font-size:10px}.arena-caption{font-size:10px;gap:8px}.piece-name{font-size:8px}.piece svg{width:23px;height:23px}.piece-value{font-size:11px}.piece-stats{font-size:7px}.hp-track{height:3px;margin-top:3px}.piece{width:92%;height:91%}.cell-coordinate{font-size:7px;top:1px;left:2px}.inspector{width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:start}.inspector #editor{min-width:0}.inspector .panel-heading{flex-wrap:wrap;gap:4px}.inspector form{padding:10px}.inspector .log{max-height:440px}.stat-fields{gap:7px}.field input{padding:7px}.combat-mode .log{max-height:330px}.footer{padding:0 12px 16px;flex-wrap:wrap;font-size:9px}.formula-box{padding:8px}.result-summary{width:100%;margin-left:0}.replay-bar{gap:6px}.replay-bar span{min-width:40px}.notice{font-size:11px;min-height:22px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:1ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}.fx{display:none}}
+@media(max-width:700px){.piece-stats{display:none}.piece-name{max-width:92%;font-size:8px}.piece-main{gap:3px}.hp-track{width:78%}}
+.invincible-toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text)}.invincible-toggle input{width:16px;height:16px;margin:0;accent-color:var(--a);flex-shrink:0}.invincible-report{padding:10px 13px;border-bottom:1px solid var(--line);min-width:0}.invincible-report-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}.invincible-report-heading strong{font:16px var(--mono)}.invincible-loss-list{list-style:none;padding:0;margin:6px 0 0;max-height:110px;overflow-y:auto}.invincible-loss-list li{display:flex;justify-content:space-between;gap:8px;font-size:11px;line-height:1.7}.invincible-loss-list li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.invincible-loss-list strong{flex-shrink:0;font-family:var(--mono)}
+/* Square six-column board, including its viewport fit and animation overlay. */
+.column-labels{grid-template-columns:repeat(6,1fr)}.board{grid-template-columns:repeat(6,minmax(0,1fr));aspect-ratio:1}.board-shell{width:min(100%,calc(100svh - 248px))}
+@media(min-width:1700px){.board-shell{width:min(100%,calc(100svh - 252px))}}
+@media(max-width:1080px){.board-shell{width:100%}}
+.template-row{min-width:0;flex-shrink:0}.template-actions{display:flex;gap:5px;margin-top:4px}.template-actions button{flex:1;padding:4px 6px;font-size:10px;color:var(--muted)}.template-actions button[data-delete]{color:var(--b)}.cell.wall{background:#303635;cursor:default}.wall-block{position:absolute;inset:18% 14% 22%;border:2px solid #84928b;background:repeating-linear-gradient(0deg,transparent 0 30%,#84928b 31% 34%,transparent 35% 63%,#84928b 64% 67%,transparent 68%),repeating-linear-gradient(90deg,#3e4943 0 30%,#84928b 31% 33%,#3e4943 34% 66%,#84928b 67% 69%,#3e4943 70%);box-shadow:0 3px 0 #111615}.wall-label{position:absolute;bottom:3%;font-size:10px;color:var(--muted)}.board.painting-mode{touch-action:none}.board.painting-mode .cell{cursor:crosshair}
+.cover-piece .piece-main{flex:1}.cover-piece svg{width:clamp(26px,3.8vw,44px);height:clamp(26px,3.8vw,44px)}.cover-piece .piece-name{font-weight:600}.cover-piece .piece-stats{font-size:8px}.template[data-card="cover"] .template-values{line-height:1.6}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">＋</span><div><h1>三卡对战测试器</h1><p>摆阵、对打、调整你的单位。</p></div></div>
+    <div class="toolbar">
+      <label class="compact-control">先手<select id="first"><option value="0">A方</option><option value="1">B方</option></select></label>
+      <label class="compact-control">速度<select id="speed"><option value="700">1×</option><option value="180" selected>4×</option><option value="20">极速</option></select></label>
+      <button id="start" class="primary" disabled>开始战斗 <span aria-hidden="true">↗</span></button>
+      <button id="pause" class="primary" hidden>暂停</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="palette panel">
+      <div class="panel-heading"><h2>单位库</h2><span class="micro">选择 → 点格子</span></div>
+      <div id="templates" class="templates" aria-label="可放置的单位"></div>
+      <div class="palette-tools">
+        <button id="new-unit" class="secondary">＋ 自定义测试单位</button>
+        <button id="wall">墙／障碍笔刷</button>
+        <div class="button-pair"><button id="erase">擦除</button><button id="undo" disabled>撤销</button></div>
+        <button id="mirror">左阵镜像到右侧</button>
+        <div class="button-pair"><button id="example">示例阵型</button><button id="clear">清空棋盘</button></div>
+      </div>
+      <div class="library-bottom">
+        <div class="button-pair"><button id="export">导出阵型</button><button id="import">导入阵型</button></div>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <p id="save-status" class="micro">阵型与新单位自动保存在此浏览器。</p>
+      </div>
+    </aside>
+    <section class="arena-panel" aria-label="对战棋盘">
+      <div class="armies">
+        <div class="army a"><span class="team-dot"></span><strong>A方</strong><span id="army-a">0单位 · 0体力</span></div>
+        <span class="round-status" id="round">自由摆阵</span>
+        <div class="army b"><span id="army-b">0单位 · 0体力</span><strong>B方</strong><span class="team-dot"></span></div>
+      </div>
+      <div class="board-shell">
+        <div class="column-labels" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+        <div id="board" class="board" role="group" aria-label="6列6行棋盘，左侧A方，右侧B方"></div>
+        <svg id="fx" class="fx" aria-hidden="true" viewBox="0 0 600 600"></svg>
+      </div>
+      <div class="arena-caption"><span id="instruction">选单位后点空格摆阵；点已有单位可编辑，拖动可换位置。</span><span class="board-size">6 × 6</span></div>
+      <div id="notice" class="notice" role="status" aria-live="polite">请在左右半场各摆至少1个单位，再开始战斗。</div>
+      <div class="battle-controls" id="battle-controls" hidden>
+        <button id="step">下一步</button><button id="replay">原阵重赛</button><button id="edit">返回摆阵</button>
+        <span id="result-summary" class="result-summary"></span>
+      </div>
+      <div id="replay-bar" class="replay-bar" hidden><label for="timeline">复盘</label><input id="timeline" type="range" min="0" max="0" value="0"><span id="timeline-label">开局</span><button id="latest">最新</button></div>
+      <details class="rules-note"><summary>测试规则</summary><p>固定伤害，不掷骰；每方每回合最多3次普通攻击，每个单位最多移动一次、攻击一次。步兵追击弓兵，不后退；弓兵仍可风筝。防御每次抵消等量伤害，最低为0。掩体默认3血，归属所在半场：己方射击可穿过，敌方射击被挡住；双方移动都不能穿过，可攻击摧毁。掩体不会移动或攻击，也不计入胜负所需消灭的作战单位。墙阻挡双方移动与射线，不可摧毁。范围大于1时沿横竖直线攻击，穿过己方单位，敌军阻挡射线。消灭全部敌军获胜；重复局面或100回合上限判和。费用仅用于记录阵型成本，不限制自由摆阵。</p></details>
+    </section>
+    <aside class="inspector panel">
+      <div id="editor">
+        <div class="panel-heading"><h2>单位编辑</h2><span id="selection-label" class="micro">步兵模板</span></div>
+        <form id="unit-form">
+          <label class="field full">单位名称<input id="unit-name" maxlength="24" value="步兵" required></label>
+          <div class="stat-fields">
+            <label class="field">攻击<input id="unit-atk" type="number" min="0" max="20" step="1" value="2" required></label>
+            <label class="field">防御<input id="unit-defense" type="number" min="0" max="20" step="1" value="0" required></label>
+            <label class="field">体力<input id="unit-hp" type="number" min="1" max="40" step="1" value="4" required></label>
+            <label class="field">范围<input id="unit-range" type="number" min="1" max="8" step="1" value="1" required></label>
+            <label class="field">移动<input id="unit-move" type="number" min="0" max="8" step="1" value="1" required></label>
+          </div>
+          <label class="invincible-toggle"><input id="unit-invincible" type="checkbox" disabled aria-describedby="invincible-hint">无敌（99体力）</label>
+          <p id="invincible-hint" class="micro">点选棋子后开启。胜利时只统计无敌单位掉血；关闭后恢复原体力。</p>
+          <div class="formula-box"><span class="micro">你的乘法分数</span><output id="unit-score">8.00</output><small>（范围＋1）÷2 ×（移动＋2）÷3 × 攻击 × 体力</small></div>
+          <button id="apply-unit" type="submit" class="secondary" disabled>应用到此单位</button>
+          <button id="save-unit" type="button" class="primary">另存为测试单位</button>
+          <button id="fork-unit" type="button">复制当前单位</button>
+          <button id="remove-unit" type="button" disabled>移除此单位</button>
+          <p class="micro editor-note">改动可只应用到所选棋子；另存后成为可反复摆放的新模板。防御不计入上面的乘法分数。</p>
+        </form>
+      </div>
+      <div class="report-heading"><h2>行动记录</h2><span id="log-count" class="micro">0步</span></div>
+      <div class="battle-totals" id="battle-totals" hidden><div><span class="a-text">A方输出</span><strong id="damage-a">0</strong></div><div><span class="b-text">B方输出</span><strong id="damage-b">0</strong></div></div>
+      <section id="invincible-report" class="invincible-report" hidden aria-label="胜利时无敌单位掉血统计">
+        <div class="invincible-report-heading"><span>无敌单位掉血 · 胜利结算</span><strong id="invincible-loss-total">0</strong></div>
+        <p id="invincible-loss-sides" class="micro"></p>
+        <ol id="invincible-loss-list" class="invincible-loss-list"></ol>
+      </section>
+      <ol id="log" class="log" aria-label="逐步战报"><li class="empty-log">布好阵型后，两个AI会在这里逐条记录移动、攻击与阵亡。</li></ol>
+      <button id="download-log" class="log-download" hidden>下载完整战报</button>
+    </aside>
+  </main>
+  <footer class="footer"><span><i class="team-dot a-dot"></i> 左三列归A方 <span class="footer-divider">／</span><i class="team-dot b-dot"></i> 右三列归B方</span><span id="phase-label">准备阶段 · 三卡、掩体与测试单位</span></footer>
+  <script id="lab-rules">/* Three-card sandbox rules. Pure state transitions; no DOM or AI. */
+const ThreeCardRules = (() => {
+  'use strict';
+  const WIDTH = 6, HEIGHT = 6, ATTACK_LIMIT = 3, INVINCIBLE_HP = 99;
+  const cards = {
+    infantry: Object.freeze({id:'infantry',role:'infantry',name:'步兵',cost:0,hp:5,atk:2,defense:0,move:1,range:1}),
+    archer: Object.freeze({id:'archer',role:'archer',name:'弓兵',cost:0,hp:3,atk:1,defense:0,move:1,range:3}),
+    cavalry: Object.freeze({id:'cavalry',role:'cavalry',name:'骑兵',cost:1,hp:6,atk:2,defense:0,move:2,range:1}),
+    cover: Object.freeze({id:'cover',role:'cover',name:'掩体',cost:0,hp:3,atk:0,defense:0,move:0,range:1})
+  };
+  const builtinIds=Object.freeze(Object.keys(cards));
+  function normalizeCard(c){
+    if(!c||typeof c!=='object')throw Error('单位资料格式错误');
+    const result={name:String(c.name||'测试单位').trim().slice(0,24)};
+    for(const [key,min,max,fallback] of [['hp',1,40,4],['atk',0,20,2],['defense',0,20,0],['range',1,8,1],['move',0,8,1]]){
+      const v=c[key]===undefined?fallback:Number(c[key]);
+      if(!Number.isInteger(v)||v<min||v>max)throw Error('单位属性超出允许范围：'+key);
+      result[key]=v;
+    }
+    result.role=['infantry','archer','cavalry','cover'].includes(c.role)?c.role:result.range>1?'archer':result.move>1?'cavalry':'infantry';
+    if(result.role==='cover'){result.atk=0;result.move=0;result.range=1;}
+    return result;
+  }
+  function registerCard(id,c){
+    if(typeof id!=='string'||!/^custom_[a-z0-9_-]{1,70}$/i.test(id))throw Error('自定义单位编号错误');
+    cards[id]=Object.freeze({id,cost:0,...normalizeCard(c)});
+    return cards[id];
+  }
+  const copy = s => JSON.parse(JSON.stringify(s));
+  const inside = (x,y) => Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<WIDTH&&y>=0&&y<HEIGHT;
+  const owner = x => x<WIDTH/2?0:1;
+  const distance = (a,b) => Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+  const at = (s,x,y) => s.units.find(u=>u.hp>0&&u.x===x&&u.y===y);
+  const wallAt = (s,x,y) => (s.walls||[]).some(p=>p.x===x&&p.y===y);
+  function normalizeWalls(walls=[]){
+    if(!Array.isArray(walls)||walls.length>WIDTH*HEIGHT)throw Error('障碍资料错误');
+    const seen=new Set();
+    return walls.map(p=>{
+      if(!p||!inside(p.x,p.y)||seen.has(p.x+','+p.y))throw Error('障碍格子非法或重复');
+      seen.add(p.x+','+p.y);return {x:p.x,y:p.y};
+    });
+  }
+  const get = (s,id) => s.units.find(u=>u.id===id&&u.hp>0);
+  const coordinate = u => String.fromCharCode(65+u.x)+(u.y+1);
+  function create(placement=[],first=0,walls=[]) {
+    walls=normalizeWalls(walls);
+    const occupied=new Set();
+    const units=placement.map((p,i)=>{
+      if(!cards[p.card]||!inside(p.x,p.y))throw Error('阵型包含未知卡牌或非法格子');
+      const key=p.x+','+p.y;if(occupied.has(key))throw Error('同一格不能放置两个单位');
+      if(wallAt({walls},p.x,p.y))throw Error('墙上不能放置单位');
+      if(p.invincible!==undefined&&typeof p.invincible!=='boolean')throw Error('无敌设置必须为布尔值');
+      occupied.add(key);
+      const c=p.stats?{...cards[p.card],...normalizeCard({...cards[p.card],...p.stats})}:cards[p.card];
+      const hp=p.invincible===true?INVINCIBLE_HP:c.hp;
+      return {...c,hp,...(p.invincible===true?{invincible:true}:{}),card:p.card,id:'u'+(i+1),side:owner(p.x),x:p.x,y:p.y,maxHp:hp,
+        moved:false,attacked:false,damage:0,taken:0,kills:0,attacks:0};
+    });
+    return {version:1,units,walls,side:first===1?1:0,first:first===1?1:0,turn:1,halfTurn:1,attacksUsed:[0,0],
+      winner:null,result:null,actions:0,quietTurns:0,turnDamage:0,repetitions:{},totals:[{damage:0,kills:0},{damage:0,kills:0}]};
+  }
+  function paths(s,u) {
+    if(!u||u.role==='cover'||u.side!==s.side||u.moved||s.result)return [];
+    const seen=new Set([u.x+','+u.y]),queue=[{x:u.x,y:u.y,path:[]}],out=[];
+    while(queue.length){
+      const p=queue.shift();if(p.path.length>=u.move)continue;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const x=p.x+dx,y=p.y+dy,key=x+','+y;
+        if(!inside(x,y)||seen.has(key)||at(s,x,y)||wallAt(s,x,y))continue;
+        seen.add(key);const q={x,y,path:[...p.path,{x,y}]};out.push(q);queue.push(q);
+      }
+    }
+    return out;
+  }
+  function sight(s,a,b) {
+    if(a.x!==b.x&&a.y!==b.y)return false;
+    const dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y);
+    for(let x=a.x+dx,y=a.y+dy;x!==b.x||y!==b.y;x+=dx,y+=dy){
+      const o=at(s,x,y);if(wallAt(s,x,y)||o&&o.side!==a.side)return false;
+    }
+    return true;
+  }
+  function canAttack(s,a,b) {
+    return !!(a&&b&&a.hp>0&&b.hp>0&&a.role!=='cover'&&!s.result&&a.side===s.side&&b.side!==a.side&&!a.attacked&&
+      s.attacksUsed[a.side]<ATTACK_LIMIT&&distance(a,b)<=a.range&&
+      (a.range===1||sight(s,a,b)));
+  }
+  function targets(s,u) { return s.units.filter(v=>canAttack(s,u,v)); }
+  function invincibleLosses(s){
+    const units=(s?.units||[]).filter(u=>u.invincible===true).map(u=>({
+      id:u.id,name:u.name,side:u.side,initialHp:u.maxHp,remainingHp:Math.max(0,u.hp),
+      lostHp:Math.max(0,Number.isFinite(u.taken)?u.taken:u.maxHp-u.hp)
+    }));
+    const bySide=[0,0];for(const u of units)bySide[u.side]+=u.lostHp;
+    return {units,bySide,total:bySide[0]+bySide[1]};
+  }
+  function fingerprint(s) {
+    return JSON.stringify([s.side,s.walls||[],s.units.map(u=>[u.id,u.side,u.x,u.y,u.hp]).sort((a,b)=>a[0].localeCompare(b[0]))]);
+  }
+  function act(s,a) {
+    if(s.result)return {ok:false,error:'战斗已结束'};
+    const events=[],side=s.side;
+    if(a.type==='move'){
+      const u=get(s,a.id),p=paths(s,u).find(p=>p.x===a.x&&p.y===a.y);
+      if(!p)return {ok:false,error:'移动不合法'};
+      const from={x:u.x,y:u.y};u.x=p.x;u.y=p.y;u.moved=true;
+      events.push({type:'move',side,id:u.id,name:u.name,from,to:{x:u.x,y:u.y},path:p.path});
+    } else if(a.type==='attack'){
+      const u=get(s,a.id),t=get(s,a.target);
+      if(!canAttack(s,u,t))return {ok:false,error:'攻击不合法'};
+      const mitigated=Math.max(0,u.atk-t.defense),amount=Math.min(t.hp,mitigated),before=t.hp;
+      u.attacked=true;u.attacks++;u.damage+=amount;t.hp-=amount;t.taken+=amount;
+      s.attacksUsed[side]++;s.turnDamage+=amount;s.totals[side].damage+=amount;
+      events.push({type:'attack',side,id:u.id,target:t.id,name:u.name,targetName:t.name,
+        from:{x:u.x,y:u.y},to:{x:t.x,y:t.y},raw:u.atk,blocked:Math.min(u.atk,t.defense),amount,before,after:t.hp});
+      if(t.hp===0){if(t.role!=='cover'){u.kills++;s.totals[side].kills++;}events.push({type:'death',side:t.side,id:t.id,name:t.name,at:{x:t.x,y:t.y}});}
+      const alive=s.units.filter(v=>v.hp>0&&v.role!=='cover');
+      if(!alive.some(v=>v.side!==side)){s.winner=side;s.result='victory';events.push({type:'result',winner:side,reason:'对方单位全部阵亡'});}
+    } else if(a.type==='end'){
+      s.quietTurns=s.turnDamage===0?s.quietTurns+1:0;s.turnDamage=0;
+      s.side=1-side;s.halfTurn++;s.turn=Math.floor((s.halfTurn-1)/2)+1;s.attacksUsed[s.side]=0;
+      for(const u of s.units.filter(u=>u.side===s.side&&u.hp>0)){u.moved=false;u.attacked=false;}
+      const key=fingerprint(s);s.repetitions[key]=(s.repetitions[key]||0)+1;
+      events.push({type:'turn',side:s.side,turn:s.turn});
+      if(s.repetitions[key]>=3||s.turn>100){
+        s.result='draw';events.push({type:'result',winner:null,reason:s.turn>100?'达到100回合上限':'双方反复回到同一局面'});
+      }
+    } else return {ok:false,error:'未知行动'};
+    s.actions++;return {ok:true,events};
+  }
+  return {WIDTH,HEIGHT,ATTACK_LIMIT,INVINCIBLE_HP,cards,builtinIds,normalizeCard,registerCard,normalizeWalls,wallAt,copy,inside,owner,distance,at,get,coordinate,create,paths,sight,canAttack,targets,invincibleLosses,act};
+})();
+if(typeof module!=='undefined')module.exports=ThreeCardRules;
+</script>
+  <script id="lab-ai">/* Turn-aware Minimax, iterative deepening and Alpha-Beta. No DOM dependencies. */
+const ThreeCardAI = ((R) => {
+  'use strict';
+  const alive = s => s.units.filter(u=>u.hp>0);
+  // Strategic distance allows movable allies to vacate in later actions.
+  // Legal movement always comes from R.paths on the complete occupied board.
+  function approach(s,u,foes){
+    const queue=[{x:u.x,y:u.y,d:0}],seen=new Set([u.x+','+u.y]);
+    while(queue.length){
+      const p=queue.shift(),a={...u,...p};
+      if(foes.some(v=>R.distance(a,v)<=u.range&&(u.range===1||R.sight(s,a,v))))return p.d;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const x=p.x+dx,y=p.y+dy,key=x+','+y,o=R.at(s,x,y);
+        if(!R.inside(x,y)||seen.has(key)||R.wallAt(s,x,y)||
+          o&&o.id!==u.id&&(o.side!==u.side||o.move===0))continue;
+        seen.add(key);queue.push({x,y,d:p.d+1});
+      }
+    }
+    return Infinity;
+  }
+  function threats(s,side) {
+    const view=R.copy(s);view.side=1-side;view.attacksUsed[1-side]=0;view.result=null;
+    for(const u of view.units){u.moved=false;u.attacked=false;}
+    const foes=alive(view).filter(u=>u.side!==side),friends=alive(view).filter(u=>u.side===side);
+    const risk=new Map(friends.map(u=>[u.id,[]])),attacks=[];
+    for(const foe of foes){
+      // Static risk conservatively allows movable allies to vacate firing lanes.
+      // Actual search transitions still use the complete board and legal R.act.
+      const mobility={...view,units:view.units.filter(v=>v.side===side||v.id===foe.id||v.move===0)};
+      const positions=[{x:foe.x,y:foe.y},...R.paths(mobility,foe)];
+      let chosen=null;
+      for(const target of friends){
+        if(positions.some(p=>{
+          const oldX=foe.x,oldY=foe.y;foe.x=p.x;foe.y=p.y;
+          const hit=R.canAttack(mobility,foe,target);foe.x=oldX;foe.y=oldY;return hit;
+        })){
+          const damage=Math.min(target.hp,Math.max(0,foe.atk-target.defense));
+          const value=damage+(damage>=target.hp?3:0);
+          if(!chosen||value>chosen.value)chosen={target:target.id,damage,value};
+        }
+      }
+      if(chosen&&chosen.damage>0)attacks.push(chosen);
+    }
+    // A forecast must obey the same three-attack team budget.
+    for(const hit of attacks.sort((a,b)=>b.value-a.value).slice(0,R.ATTACK_LIMIT))risk.get(hit.target).push(hit.damage);
+    let damage=0,loss=0;const byUnit={};
+    for(const u of friends){
+      const hits=risk.get(u.id).sort((a,b)=>b-a).slice(0,R.ATTACK_LIMIT),sum=hits.reduce((a,b)=>a+b,0);
+      damage+=Math.min(u.hp,sum);
+      byUnit[u.id]=Math.min(u.hp,sum);
+      if(sum>=u.hp)loss+=2+u.atk*.8+u.range*.3;
+    }
+    return {damage,loss,byUnit};
+  }
+  function positional(s,side){
+    const units=alive(s),friends=units.filter(u=>u.side===side),foes=units.filter(u=>u.side!==side);
+    let value=0;
+    for(const u of friends){
+      if(u.role==='cover')continue;
+      if(u.range===1){
+        const killable=foes.filter(v=>u.atk>v.defense);
+        if(killable.length)value-=Math.min(50,approach(s,u,killable))*.55;
+        continue;
+      }
+      let best=-100;
+      for(const v of foes){
+        const d=R.distance(u,v),myDamage=Math.max(0,u.atk-v.defense),theirDamage=Math.max(0,v.atk-u.defense);
+        const myHits=myDamage?Math.ceil(v.hp/myDamage):Infinity,theirHits=theirDamage?Math.ceil(u.hp/theirDamage):Infinity;
+        const stronger=myHits<=theirHits;
+        if(u.range>v.range){
+          const aligned=u.x===v.x||u.y===v.y;
+          const ideal=Math.min(u.range,v.move+v.range+1);
+          best=Math.max(best,.9-Math.abs(d-ideal)*.13+(aligned?.25:0));
+        } else if(stronger){
+          best=Math.max(best,-Math.max(0,d-u.range)*.55);
+        } else {
+          // Ranged units may keep distance against stronger ranged opponents.
+          best=Math.max(best,Math.min(d,v.move+v.range+2)*.16);
+        }
+      }
+      if(foes.length)value+=best;
+    }
+    return value;
+  }
+  const material = (s,side) => alive(s).reduce((v,u)=>v+(u.side===side?1:-1)*
+    (u.role==='cover'?u.hp*.65:u.hp+2+u.atk*.55+u.range*.18+u.defense*.6),0);
+  function score(s,side,riskCache){
+    if(s.result==='victory')return s.winner===side?10000:-10000;
+    if(s.result==='draw')return 0;
+    const key=alive(s).map(u=>[u.id,u.x,u.y,u.hp].join(',')).join(';');
+    let risk=riskCache.get(key);if(!risk){risk=threats(s,side);riskCache.set(key,risk);}
+    return material(s,side)+positional(s,side)-risk.damage*.35-risk.loss*.25;
+  }
+  // Search keys include action availability and repetition history, not just positions.
+  function stateKey(s){
+    return JSON.stringify([s.side,s.halfTurn,s.attacksUsed,s.result,s.winner,s.walls,
+      s.units.map(u=>[u.id,u.side,u.x,u.y,u.hp,u.atk,u.defense,u.move,u.range,u.role,u.moved,u.attacked]),
+      Object.entries(s.repetitions).sort((a,b)=>a[0].localeCompare(b[0]))]);
+  }
+  function actions(s){
+    if(s.result)return [];
+    const out=[];let mustAdvance=false,mustAttack=false;
+    for(const u of alive(s).filter(u=>u.side===s.side)){
+      if(u.role==='cover')continue;
+      for(const t of R.targets(s,u)){
+        const damage=Math.min(t.hp,Math.max(0,u.atk-t.defense));
+        if(damage){
+          if(u.range===1)mustAttack=true;
+          out.push({action:{type:'attack',id:u.id,target:t.id},order:100+damage*4+(damage===t.hp?80:0)});
+        }
+      }
+      const foes=alive(s).filter(v=>v.side!==u.side),killable=foes.filter(v=>u.atk>v.defense);
+      const before=u.range===1&&killable.length?approach(s,u,killable):null;
+      const moves=R.paths(s,u).filter(p=>before===null||approach(s,{...u,x:p.x,y:p.y},killable)<before);
+      for(const p of moves){
+        const after=before===null?null:approach(s,{...u,x:p.x,y:p.y},killable);
+        if(before!==null)mustAdvance=true;
+        const distance=q=>Math.min(50,...foes.map(v=>R.distance(q,v)));
+        const gain=before===null?distance(u)-distance(p):Math.min(50,before)-after;
+        out.push({action:{type:'move',id:u.id,x:p.x,y:p.y},order:gain*3});
+      }
+    }
+    if(!mustAdvance&&!mustAttack)out.push({action:{type:'end'},order:-10});
+    return out.sort((a,b)=>b.order-a.order).map(x=>x.action);
+  }
+  const sameAction=(a,b)=>a&&b&&a.type===b.type&&a.id===b.id&&a.target===b.target&&a.x===b.x&&a.y===b.y;
+  function search(s,options={}){
+    const started=performance.now(),side=s.side,cache=new Map(),table=new Map();
+    const maxNodes=options.maxNodes??18000,timeMs=options.timeMs??300,maxDepth=options.maxDepth??12;
+    const stats={nodes:0,depth:0,cutoffs:0,cacheHits:0,opponentNodes:0,completedOpponentNodes:0,limited:false,elapsedMs:0};
+    const stop={};let best=null,value=null;
+    function visit(state,depth,alpha,beta){
+      if(++stats.nodes>maxNodes||performance.now()-started>=timeMs)throw stop;
+      if(state.side!==side)stats.opponentNodes++;
+      if(!depth||state.result)return {value:score(state,side,cache),action:null};
+      const key=stateKey(state),entry=options.cache===false?null:table.get(key),alpha0=alpha,beta0=beta;
+      if(entry&&entry.depth>=depth){
+        stats.cacheHits++;
+        if(entry.flag==='exact')return entry;
+        if(entry.flag==='lower')alpha=Math.max(alpha,entry.value);
+        else beta=Math.min(beta,entry.value);
+        if(alpha>=beta)return entry;
+      }
+      const choices=actions(state),preferred=entry?.action;
+      if(preferred){const i=choices.findIndex(a=>sameAction(a,preferred));if(i>0)choices.unshift(...choices.splice(i,1));}
+      const maximizing=state.side===side;
+      let value=maximizing?-Infinity:Infinity,action=choices[0];
+      for(const a of choices){
+        const next=R.copy(state);const result=R.act(next,a);
+        if(!result.ok)throw Error('AI generated an illegal action: '+result.error);
+        // Moving/attacking retains the same maximizing player; only end flips it.
+        const child=visit(next,depth-1,alpha,beta).value;
+        if(maximizing?child>value:child<value){value=child;action=a;}
+        if(maximizing)alpha=Math.max(alpha,value);else beta=Math.min(beta,value);
+        if(alpha>=beta){stats.cutoffs++;break;}
+      }
+      const result={value,action,depth,flag:value<=alpha0?'upper':value>=beta0?'lower':'exact'};
+      if(options.cache!==false)table.set(key,result);
+      return result;
+    }
+    if(!s.result){
+      best=actions(s)[0]||{type:'end'};
+      for(let depth=1;depth<=maxDepth;depth++){
+        try{
+          const repliesBefore=stats.opponentNodes;
+          const result=visit(s,depth,-Infinity,Infinity);
+          best=result.action;value=result.value;stats.depth=depth;
+          stats.completedOpponentNodes=stats.opponentNodes-repliesBefore;
+          if(Math.abs(value)>=10000)break;
+        }catch(e){if(e!==stop)throw e;stats.limited=true;break;}
+      }
+    }
+    stats.elapsedMs=Math.round((performance.now()-started)*10)/10;
+    return {action:best,value,stats};
+  }
+  const choose=(s,options)=>search(s,options).action;
+  return {choose,search,actions,stateKey,evaluate:(s,side)=>score(s,side,new Map()),approach};
+})(typeof ThreeCardRules!=='undefined'?ThreeCardRules:require('./rules.js'));
+if(typeof module!=='undefined')module.exports=ThreeCardAI;
+</script>
+  <script>/* Placement, unit editing, local persistence, playback and presentation. */
+(() => {
+  'use strict';
+  const R=ThreeCardRules,AI=ThreeCardAI,$=id=>document.getElementById(id);
+  const STORAGE='three-card-lab.v1',FIELDS=['atk','defense','hp','range','move'];
+  let placement=[],walls=[],customTemplates=[],selectedCard='infantry',selectedPos=null,erase=false,wallBrush=false,painting=false,lastPaint=null;
+  let combat=null,history=[],logRows=[],running=false,timer=null,viewFrame=null,selectedCombatId=null;
+  let undoStack=[],dragEnded=-Infinity,generation=0;
+  let worker=null,pending=null,thinking=false,lastSearch=null;
+  function cancelSearch(){
+    if(worker){worker.terminate();worker=null;}
+    if(pending){pending.resolve(null);pending=null;}
+    thinking=false;generation++;
+  }
+  function compute(state){
+    if(!worker){
+      const source=$('lab-rules').textContent+'\n'+$('lab-ai').textContent+
+        '\nself.onmessage=e=>{try{self.postMessage({result:ThreeCardAI.search(e.data)});}catch(error){self.postMessage({error:String(error)});}};';
+      const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+      const activeWorker=worker;
+      worker.onmessage=e=>{if(worker!==activeWorker)return;const job=pending;pending=null;if(!job)return;
+        if(e.data.error)job.reject(Error(e.data.error));else job.resolve(e.data.result);};
+      worker.onerror=e=>{if(worker!==activeWorker)return;const job=pending;pending=null;worker.terminate();worker=null;if(job)job.reject(Error(e.message||'AI计算失败'));};
+    }
+    return new Promise((resolve,reject)=>{pending={resolve,reject};worker.postMessage(state);});
+  }
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const team=s=>s?'B方':'A方';
+  const coord=p=>R.coordinate(p);
+  const pieceAt=(x,y)=>placement.find(p=>p.x===x&&p.y===y);
+  const isWall=(x,y)=>R.wallAt({walls},x,y);
+  const selectedPlacement=()=>selectedPos?pieceAt(selectedPos.x,selectedPos.y):null;
+  const stats=p=>p.stats?{...R.cards[p.card],...p.stats}:R.cards[p.card];
+  const displayStats=p=>p.invincible?{...stats(p),hp:R.INVINCIBLE_HP,invincible:true}:stats(p);
+  const hasArmy=side=>placement.some(p=>R.owner(p.x)===side&&stats(p).role!=='cover');
+  const viewedState=()=>viewFrame===null?combat:history[viewFrame];
+  function notice(text,error=false){$('notice').textContent=text;$('notice').classList.toggle('error',error);}
+  function icon(card){
+    const kind=card.role==='cover'?'cover':card.range>1?'archer':card.move>1?'cavalry':'infantry';
+    const paths={
+      infantry:'<path d="M19 4l5 6-7 13-5-3zM12 20l-6 9m2-10l12 7M19 4l-2 8 5-2M5 30l3 2"/>',
+      archer:'<path d="M11 4c17 8 17 20 0 28M11 4l7 14-7 14M4 18h28m-6-5l6 5-6 5M11 4l-1-2m1 30l-1 2"/>',
+cavalry:'<path d="M10 31h18l-2-9 3-9-7-5-2-5-3 6-7 6-3 8 8 2-5 6zM19 12h1m-9 8l5-2m10 4l5-1"/>',
+      cover:'<path d="M4 12h28v17H4zM4 20h28M13 12v8m10 0v9M4 29h28M7 7h22v5"/>'
+    };
+    return '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[kind]+'</svg>';
+  }
+  function dataForSave(){
+    return {version:1,boardWidth:R.WIDTH,boardHeight:R.HEIGHT,templates:R.copy(customTemplates),placement:R.copy(placement),walls:R.copy(walls),first:Number($('first').value),speed:Number($('speed').value)};
+  }
+  function persist(){
+    try{localStorage.setItem(STORAGE,JSON.stringify(dataForSave()));$('save-status').textContent='已自动保存 · 刷新后可继续摆阵。';}
+    catch(e){$('save-status').textContent='浏览器无法保存，请使用“导出阵型”备份。';}
+  }
+  function validateData(raw){
+    if(!raw||raw.version!==1||!Array.isArray(raw.placement)||!Array.isArray(raw.templates))throw Error('不是有效的三卡测试器阵型');
+    const oldWidth=raw.boardWidth===undefined?8:raw.boardWidth;
+    if(![6,8].includes(oldWidth)||(raw.boardHeight!==undefined&&raw.boardHeight!==6))throw Error('不支持的棋盘尺寸');
+    if(raw.placement.length>oldWidth*R.HEIGHT||raw.templates.length>200)throw Error('阵型或模板数量过多');
+    const library={...R.cards},templates=[];
+    for(const c of raw.templates){
+      if(!c||!/^custom_[a-z0-9_-]{1,70}$/i.test(c.id||''))throw Error('测试单位编号不合法');
+      if(templates.some(t=>t.id===c.id))throw Error('测试单位编号重复');
+      const t={id:c.id,...R.normalizeCard(c)};library[t.id]=t;templates.push(t);
+    }
+    const validPosition=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.x<oldWidth&&p.y>=0&&p.y<R.HEIGHT;
+    const rawWalls=raw.walls===undefined?[]:raw.walls;
+    if(!Array.isArray(rawWalls)||rawWalls.length>oldWidth*R.HEIGHT)throw Error('障碍资料错误');
+    const wallKeys=new Set(),obstacles=rawWalls.map(p=>{
+      const key=p?.x+','+p?.y;
+      if(!validPosition(p)||wallKeys.has(key))throw Error('障碍格子非法或重复');
+      wallKeys.add(key);return {x:p.x,y:p.y};
+    });
+    const occupied=new Set(),list=raw.placement.map(p=>{
+      if(!p||!library[p.card]||(!R.builtinIds.includes(p.card)&&!templates.some(t=>t.id===p.card))||!validPosition(p))throw Error('阵型包含无法识别的单位');
+      const key=p.x+','+p.y;if(occupied.has(key))throw Error('阵型包含重复格子');occupied.add(key);
+      if(wallKeys.has(key))throw Error('单位不能与墙重叠');
+      if(p.invincible!==undefined&&typeof p.invincible!=='boolean')throw Error('无敌设置必须为布尔值');
+      return {card:p.card,x:p.x,y:p.y,...(p.stats?{stats:R.normalizeCard({...library[p.card],...p.stats})}:{}),...(p.invincible===true?{invincible:true}:{})};
+    });
+    let dropped=0;
+    if(oldWidth!==R.WIDTH){
+      const used=new Set();
+      const fit=items=>items.flatMap(p=>{
+        const side=p.x<oldWidth/2?0:1,x=side?Math.max(R.WIDTH/2,p.x-(oldWidth-R.WIDTH)):Math.min(R.WIDTH/2-1,p.x);
+        const candidates=[];
+        for(let y=0;y<R.HEIGHT;y++)for(let cx=side*R.WIDTH/2;cx<(side+1)*R.WIDTH/2;cx++)candidates.push({x:cx,y});
+        candidates.sort((a,b)=>(Math.abs(a.x-x)+Math.abs(a.y-p.y))-(Math.abs(b.x-x)+Math.abs(b.y-p.y))||a.y-b.y||a.x-b.x);
+        const cell=candidates.find(c=>!used.has(c.x+','+c.y));
+        if(!cell){dropped++;return [];}
+        used.add(cell.x+','+cell.y);return [{...p,...cell}];
+      });
+      const units=fit(list),walls=fit(obstacles);
+      return {templates,placement:units,walls,migrated:true,dropped,first:raw.first===1?1:0,speed:[20,180,700].includes(raw.speed)?raw.speed:180};
+    }
+    return {templates,placement:list,walls:R.normalizeWalls(obstacles),migrated:false,dropped,first:raw.first===1?1:0,speed:[20,180,700].includes(raw.speed)?raw.speed:180};
+  }
+  function loadData(raw){
+    const validated=validateData(raw);
+    if(validated.migrated){try{localStorage.setItem(STORAGE+'.8x6-backup',JSON.stringify(raw));}catch(_){notice('旧阵型备份失败，原数据尚未改动。',true);throw Error('无法备份旧阵型，请先导出备份或释放浏览器存储空间');}}
+    for(const id of Object.keys(R.cards))if(!R.builtinIds.includes(id))delete R.cards[id];
+    for(const c of validated.templates)R.registerCard(c.id,c);
+    customTemplates=validated.templates;placement=validated.placement;walls=validated.walls;
+    $('first').value=String(validated.first);$('speed').value=String(validated.speed);
+    selectedCard='infantry';selectedPos=null;erase=false;wallBrush=false;undoStack=[];persist();renderAll();
+    notice('已恢复'+placement.length+'个单位与'+customTemplates.length+'个测试模板。'+migrationNote(validated)+
+      (hasArmy(0)&&hasArmy(1)?'可以开始战斗。':'请在两边各摆至少1个作战单位，掩体不算作战单位。'));
+    return validated;
+  }
+  function migrationNote(v){return v.migrated?'旧8×6阵型已适配6×6并备份，保留双方归属。'+(v.dropped?v.dropped+'个单位或墙超出半场容量，未摆入棋盘。':''):'';}
+  function checkpoint(){undoStack.push(R.copy({placement,walls,templates:customTemplates}));if(undoStack.length>60)undoStack.shift();}
+  function changed(message){persist();renderAll();if(message)notice(message);}
+  function setBrush(id){
+    if(combat)return;
+    selectedCard=id;selectedPos=null;erase=false;wallBrush=false;renderAll();
+    notice('已选择'+R.cards[id].name+'，点空格摆放。'+(R.cards[id].role==='cover'?'3血；己方射击可穿过，敌方射击被挡住，可攻击摧毁。':''));
+  }
+  function renderTemplates(){
+    const el=$('templates');el.replaceChildren();
+    for(const id of [...R.builtinIds,...customTemplates.map(c=>c.id)]){
+      const c=R.cards[id],button=document.createElement('button');
+      button.type='button';button.className='template'+(!erase&&!wallBrush&&selectedCard===id?' selected':'');
+      button.dataset.card=id;button.draggable=!combat;button.disabled=!!combat;
+      button.setAttribute('aria-pressed',String(!erase&&selectedCard===id));
+      button.setAttribute('aria-label',c.role==='cover'?c.name+'，体力'+c.hp+'，己方射击可穿过，敌方射击被阻挡':c.name+'，体力'+c.hp+'，攻击'+c.atk+'，防御'+c.defense+'，移动'+c.move+'，范围'+c.range);
+      button.innerHTML='<span class="template-icon">'+icon(c)+'</span><span><span class="template-title">'+esc(c.name)+
+        '<span class="cost">'+(id.startsWith('custom_')?'测试':c.cost?'<i class="cost-token"></i>':'免费')+
+        '</span></span><span class="template-values"><span>体 <b>'+c.hp+'</b></span><span>攻 <b>'+c.atk+'</b></span><span>防 <b>'+c.defense+
+        '</b></span><span>移 <b>'+c.move+'</b></span><span>距 <b>'+c.range+'</b></span></span></span>';
+      if(c.role==='cover')button.querySelector('.template-values').innerHTML='<span>体 <b>'+c.hp+'</b></span><span>己方穿射 · 敌方阻挡</span>';
+      button.addEventListener('click',()=>setBrush(id));
+      button.addEventListener('dragstart',e=>{if(combat)return e.preventDefault();e.dataTransfer.setData('application/x-three-card',JSON.stringify({card:id}));e.dataTransfer.effectAllowed='copy';});
+      const row=document.createElement('div');row.className='template-row';row.append(button);
+      const actions=document.createElement('div');actions.className='template-actions';
+      const fork=document.createElement('button');fork.type='button';fork.textContent='复制';fork.dataset.fork=id;fork.disabled=!!combat;
+      fork.setAttribute('aria-label','复制'+c.name);fork.addEventListener('click',()=>forkTemplate(c));actions.append(fork);
+      if(id.startsWith('custom_')){
+        const remove=document.createElement('button');remove.type='button';remove.textContent='删除';remove.dataset.delete=id;remove.disabled=!!combat;
+        remove.setAttribute('aria-label','删除测试模板'+c.name);remove.addEventListener('click',()=>deleteTemplate(id));actions.append(remove);
+      }
+      row.append(actions);el.append(row);
+    }
+  }
+  function forkTemplate(c){
+    if(combat)return;checkpoint();
+    const id='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),copy=R.normalizeCard({...c,name:(c.name.slice(0,20)+' 副本')});
+    R.registerCard(id,copy);customTemplates.push({id,...copy});selectedCard=id;selectedPos=null;erase=false;wallBrush=false;
+    changed('已复制“'+c.name+'”，可修改属性后另存，或直接摆放。');
+  }
+  function deleteTemplate(id){
+    if(combat)return;checkpoint();const c=R.cards[id];
+    for(const p of placement.filter(p=>p.card===id)){p.stats=R.normalizeCard(stats(p));p.card=c.role||'infantry';}
+    customTemplates=customTemplates.filter(c=>c.id!==id);delete R.cards[id];if(selectedCard===id)selectedCard='infantry';
+    changed('已删除测试模板，棋盘上的单位保留原属性。');
+  }
+  function paintCell(x,y){
+    if(combat||!R.inside(x,y))return;
+    if(wallBrush){
+      if(isWall(x,y))return;
+      if(pieceAt(x,y)){notice('这里有单位，先移走或擦除后再画墙。',true);return;}
+      walls.push({x,y});
+    }else if(erase){
+      if(!isWall(x,y)&&!pieceAt(x,y))return;
+      walls=walls.filter(p=>p.x!==x||p.y!==y);placement=placement.filter(p=>p.x!==x||p.y!==y);
+    }else return;
+    selectedPos=null;changed(wallBrush?'已设置障碍：墙阻挡移动与射线。':'已擦除单位或墙。');
+  }
+  function pieceHTML(c,hp=c.hp,maxHp=c.hp,preview=false){
+    return '<span class="piece'+(c.role==='cover'?' cover-piece':'')+(preview?' preview-piece':'')+'"><span class="piece-main">'+icon(c)+'<span class="piece-value">'+hp+
+      '</span></span><span class="piece-name">'+esc(c.name)+'</span><span class="hp-track"><span class="hp-fill" style="display:block;width:'+
+      Math.max(0,Math.min(100,hp/maxHp*100))+'%"></span></span><span class="piece-stats">'+(c.role==='cover'?'己方穿射 · 敌方阻挡':'攻'+c.atk+' 防'+c.defense+' 移'+c.move+' 距'+c.range)+'</span></span>';
+  }
+  function renderBoard(){
+    const board=$('board'),state=viewedState();board.replaceChildren();
+    const units=state?state.units.filter(u=>u.hp>0):[];
+    for(let y=0;y<R.HEIGHT;y++)for(let x=0;x<R.WIDTH;x++){
+      const p=state?units.find(u=>u.x===x&&u.y===y):pieceAt(x,y),c=p?(state?p:displayStats(p)):null;
+      const cell=document.createElement('button');cell.type='button';cell.className='cell side-'+(p&&state?p.side:R.owner(x));
+      cell.dataset.x=x;cell.dataset.y=y;
+      const wall=state?R.wallAt(state,x,y):isWall(x,y);if(wall)cell.classList.add('wall');
+      if(p){cell.classList.add('occupied');if(state)cell.dataset.unit=p.id;}
+      if((!state&&selectedPos?.x===x&&selectedPos?.y===y)||(state&&p?.id===selectedCombatId))cell.classList.add('selected');
+      if(state&&p?.attacked)cell.classList.add('acted');
+      cell.setAttribute('aria-label',coord({x,y})+'，'+team(p&&state?p.side:R.owner(x))+(wall?'，墙障碍':c?'，'+c.name+'，体力'+(state?p.hp:c.hp)+'，攻击'+c.atk+'，防御'+c.defense:'，空格'));
+      cell.innerHTML='<span class="cell-coordinate">'+coord({x,y})+'</span>'+
+        (wall?'<span class="wall-block" aria-hidden="true"></span><span class="wall-label">墙</span>':c?pieceHTML(c,state?p.hp:c.hp,state?p.maxHp:c.hp):!state&&!erase&&!wallBrush?pieceHTML(R.cards[selectedCard],undefined,undefined,true):'');
+      cell.addEventListener('click',()=>clickCell(x,y));
+      cell.addEventListener('mouseenter',()=>{if(state&&p)highlightRanges(p,state);});
+      cell.addEventListener('mouseleave',clearRanges);
+      if(!state){
+        cell.draggable=!!p&&!erase&&!wallBrush;
+        cell.addEventListener('dragstart',e=>{if(!p)return e.preventDefault();e.dataTransfer.setData('application/x-three-card',JSON.stringify({x,y}));e.dataTransfer.effectAllowed='move';});
+        cell.addEventListener('dragend',()=>{dragEnded=performance.now();});
+        cell.addEventListener('dragover',e=>{e.preventDefault();cell.classList.add('drop-target');});
+        cell.addEventListener('dragleave',()=>cell.classList.remove('drop-target'));
+        cell.addEventListener('drop',e=>dropCell(e,x,y));
+        cell.addEventListener('contextmenu',e=>{e.preventDefault();if(pieceAt(x,y)||isWall(x,y)){checkpoint();placement=placement.filter(p=>p.x!==x||p.y!==y);walls=walls.filter(p=>p.x!==x||p.y!==y);selectedPos=null;changed('已擦除'+coord({x,y})+'。');}});
+      }
+      cell.addEventListener('keydown',e=>{
+        const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+        if(arrows[e.key]){e.preventDefault();const [dx,dy]=arrows[e.key],next=board.querySelector('[data-x="'+(x+dx)+'"][data-y="'+(y+dy)+'"]');next?.focus();}
+      });
+      board.append(cell);
+    }
+  }
+  function clearRanges(){for(const c of $('board').querySelectorAll('.reach-move,.reach-attack'))c.classList.remove('reach-move','reach-attack');}
+  function highlightRanges(unit,state){
+    clearRanges();const view=R.copy(state);view.result=null;view.side=unit.side;view.attacksUsed[unit.side]=0;
+    const u=R.get(view,unit.id);u.moved=false;u.attacked=false;
+    for(const p of R.paths(view,u))$('board').querySelector('[data-x="'+p.x+'"][data-y="'+p.y+'"]')?.classList.add('reach-move');
+    for(const t of R.targets(view,u))$('board').querySelector('[data-x="'+t.x+'"][data-y="'+t.y+'"]')?.classList.add('reach-attack');
+  }
+  function clickCell(x,y){
+    if(performance.now()-dragEnded<180)return;
+    if(combat){const u=R.at(viewedState(),x,y);selectedCombatId=u?.id||null;renderBoard();return;}
+    const p=pieceAt(x,y);
+    if(erase||wallBrush){checkpoint();paintCell(x,y);return;}
+    if(isWall(x,y)){notice('墙上不能放单位，可用擦除笔刷移除墙。',true);return;}
+    if(p){selectedPos={x,y};selectedCard=p.card;renderAll();notice('正在编辑'+coord(p)+'的'+stats(p).name+'。');}
+    else {checkpoint();placement.push({card:selectedCard,x,y});selectedPos={x,y};changed('已在'+coord({x,y})+'放置'+R.cards[selectedCard].name+'，归'+team(R.owner(x))+'。');}
+  }
+  function dropCell(e,x,y){
+    e.preventDefault();if(combat)return;
+    let data;try{data=JSON.parse(e.dataTransfer.getData('application/x-three-card'));}catch(_){return;}
+    if(data.x===x&&data.y===y)return;
+    if(pieceAt(x,y)||isWall(x,y)){notice('这个格子已有单位或墙，请换一个空格。',true);return;}
+    if(data.card&&R.cards[data.card]){checkpoint();placement.push({card:data.card,x,y});selectedCard=data.card;}
+    else {const p=pieceAt(data.x,data.y);if(!p)return;checkpoint();p.x=x;p.y=y;selectedCard=p.card;}
+    selectedPos={x,y};dragEnded=performance.now();changed('单位已放到'+coord({x,y})+'，归'+team(R.owner(x))+'。');
+  }
+  function fillEditor(c){
+    $('unit-name').value=c.name;
+    for(const key of FIELDS)$('unit-'+key).value=c[key];
+    scoreEditor();
+  }
+  function readEditor(){const p=selectedPlacement(),c={name:$('unit-name').value,role:stats(p||{card:selectedCard}).role};for(const key of FIELDS)c[key]=key==='hp'&&p?.invincible?stats(p).hp:Number($('unit-'+key).value);return R.normalizeCard(c);}
+  function scoreEditor(){
+    try{const c=readEditor(),hp=selectedPlacement()?.invincible?R.INVINCIBLE_HP:c.hp,value=(c.range+1)/2*(c.move+2)/3*c.atk*hp;$('unit-score').value=value.toFixed(2);}
+    catch(_){$('unit-score').value='—';}
+  }
+  function renderEditor(){
+    const p=selectedPlacement(),c=p?stats(p):R.cards[selectedCard];
+    fillEditor(c);$('selection-label').textContent=p?coord(p)+' · '+team(R.owner(p.x)):c.name+'模板';
+    $('unit-invincible').checked=!!p?.invincible;$('unit-invincible').disabled=!p||!!combat;
+    $('unit-hp').max=p?.invincible?R.INVINCIBLE_HP:40;$('unit-hp').disabled=!!p?.invincible;
+    if(p?.invincible)$('unit-hp').value=R.INVINCIBLE_HP;
+    for(const key of ['atk','move','range'])$('unit-'+key).disabled=c.role==='cover';
+    scoreEditor();
+    $('apply-unit').disabled=!p||!!combat;$('remove-unit').disabled=!p||!!combat;
+  }
+  function renderHud(){
+    $('board').classList.toggle('painting-mode',!combat&&(wallBrush||erase));
+    const s=viewedState(),units=s?s.units.filter(u=>u.hp>0):placement.map(p=>({...displayStats(p),side:R.owner(p.x)}));
+    for(const side of [0,1]){const us=units.filter(u=>u.side===side),covers=us.filter(u=>u.role==='cover').length;$('army-'+(side?'b':'a')).textContent=(us.length-covers)+'单位'+(covers?' · '+covers+'掩体':'')+' · '+us.reduce((v,u)=>v+u.hp,0)+'体力';}
+    $('round').textContent=s?'第'+s.turn+'回合 · '+team(s.side)+(s.result?' · 已结束':''):'自由摆阵';
+    $('phase-label').textContent=!combat?'准备阶段 · 三卡、掩体与测试单位':combat.result?'战斗结束 · 可复盘或调整阵型':running?'AI对战中 · '+team(combat.side)+'行动':'已暂停 · 可逐步查看';
+    const complete=!!combat?.result;
+    $('start').hidden=!!combat;$('pause').hidden=!combat||complete;$('pause').textContent=running?'暂停':'继续';
+    $('start').disabled=!hasArmy(0)||!hasArmy(1);
+    $('first').disabled=!!combat;$('battle-controls').hidden=!combat;$('editor').hidden=!!combat;
+    $('battle-totals').hidden=!combat;$('download-log').hidden=!combat;$('replay-bar').hidden=!combat;
+    $('step').disabled=thinking||!!combat?.result&&viewFrame===null;
+    $('inspector')?.classList.toggle('combat-mode',!!combat);
+    document.querySelector('.inspector').classList.toggle('combat-mode',!!combat);
+    for(const id of ['wall','fork-unit','erase','undo','mirror','example','clear','new-unit','import','export'])$(id).disabled=!!combat;
+    $('wall').classList.toggle('secondary',wallBrush);
+    $('undo').disabled=!!combat||undoStack.length===0;$('erase').classList.toggle('secondary',erase);
+    $('timeline').max=Math.max(0,history.length-1);$('timeline').value=viewFrame===null?history.length-1:viewFrame;
+    $('timeline-label').textContent=Number($('timeline').value)===0?'开局':$('timeline').value+'步';
+    $('log-count').textContent=combat?combat.actions+'步':'0步';
+    if(s){$('damage-a').textContent=s.totals[0].damage;$('damage-b').textContent=s.totals[1].damage;}
+    $('result-summary').textContent=complete?(combat.result==='draw'?'平局':team(combat.winner)+'获胜')+' · '+combat.turn+'回合':'';
+    const losses=R.invincibleLosses(combat),showLosses=combat?.result==='victory'&&losses.units.length>0;
+    $('invincible-report').hidden=!showLosses;$('invincible-loss-list').replaceChildren();
+    if(showLosses){
+      $('invincible-loss-total').textContent=losses.total;
+      $('invincible-loss-sides').textContent='A方 '+losses.bySide[0]+' · B方 '+losses.bySide[1];
+      for(const unit of losses.units){
+        const origin=history[0].units.find(u=>u.id===unit.id),row=document.createElement('li'),label=document.createElement('span'),amount=document.createElement('strong');
+        label.textContent=team(unit.side)+' '+unit.name+' · '+coord(origin);amount.textContent='−'+unit.lostHp;
+        row.append(label,amount);$('invincible-loss-list').append(row);
+      }
+      $('result-summary').textContent+=' · 无敌掉血 '+losses.total;
+    }
+    $('instruction').textContent=combat?'悬停单位预览移动与攻击目标；拖动复盘条查看过去的局面。':wallBrush?'墙笔刷：点击或按住拖动设置障碍；擦除可移除墙。':erase?'擦除笔刷：点击或按住拖动删除单位与墙。':'选单位后点空格摆阵；点已有单位可编辑，拖动可换位置。';
+  }
+  function renderAll(){renderTemplates();renderBoard();renderEditor();renderHud();}
+  function download(name,data){
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');
+    a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function appendLog(event,frame){
+    let text='',kind=event.type,side=event.side;
+    if(kind==='move')text=team(side)+' '+event.name+'：'+coord(event.from)+' → '+coord(event.to);
+    if(kind==='attack')text=team(side)+' '+event.name+'攻击'+event.targetName+' '+coord(event.to)+'：−'+event.amount+'，剩'+event.after+'体力'+(event.blocked?'（防御抵消'+event.blocked+'）':'');
+    if(kind==='death')text=team(side)+' '+event.name+' '+coord(event.at)+'阵亡';
+    if(kind==='turn')text='第'+event.turn+'回合 · '+team(side)+'行动';
+    if(kind==='result')text=(event.winner===null?'平局':team(event.winner)+'获胜')+' · '+event.reason;
+    if(!text)return;
+    logRows.push({frame,event:R.copy(event),text});
+    const item=document.createElement('li');item.className=kind==='turn'?'turn-entry':'';
+    item.innerHTML=(kind!=='turn'?'<small>STEP '+frame+' · <span class="'+(side===1?'b-text':'a-text')+'">'+(side===undefined?'结果':team(side))+'</span></small>':'')+esc(text);
+    item.addEventListener('click',()=>{pause();viewFrame=frame;renderBoard();renderHud();});
+    const list=$('log');list.append(item);if(list.children.length>180)list.firstChild.remove();list.scrollTop=list.scrollHeight;
+  }
+  function animate(events){
+    const fx=$('fx');fx.replaceChildren();const duration=Number($('speed').value)===20?80:400;
+    for(const e of events){
+      if(e.type==='move'){
+        const cell=$('board').querySelector('[data-x="'+e.to.x+'"][data-y="'+e.to.y+'"]');cell?.classList.add('moving');
+        setTimeout(()=>cell?.classList.remove('moving'),160);
+      }
+      if(e.type==='attack'){
+        const from={x:e.from.x*100+50,y:e.from.y*100+50},to={x:e.to.x*100+50,y:e.to.y*100+50},color=e.side?'var(--b)':'var(--a)';
+        fx.innerHTML+='<line class="fx-hit" x1="'+from.x+'" y1="'+from.y+'" x2="'+to.x+'" y2="'+to.y+'" stroke="'+color+'"/>'+
+          '<circle class="fx-circle" cx="'+to.x+'" cy="'+to.y+'" r="28" stroke="'+color+'"/>';
+        const cell=$('board').querySelector('[data-x="'+e.to.x+'"][data-y="'+e.to.y+'"]');cell?.classList.add('hit');
+        const stamp=generation;
+        setTimeout(()=>{if(stamp!==generation)return;const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('x',to.x);text.setAttribute('y',to.y-4);text.setAttribute('text-anchor','middle');text.setAttribute('class','damage-float');text.textContent=e.amount?'−'+e.amount:'0';fx.append(text);},Number($('speed').value)===20?0:60);
+        setTimeout(()=>cell?.classList.remove('hit'),220);
+      }
+      if(e.type==='death'){$('board').querySelector('[data-x="'+e.at.x+'"][data-y="'+e.at.y+'"]')?.classList.add('dead-flash');}
+    }
+    const stamp=generation;setTimeout(()=>{if(stamp===generation)fx.replaceChildren();},duration);
+  }
+  function schedule(){clearTimeout(timer);if(running&&!combat?.result)timer=setTimeout(async()=>{await advance();schedule();},Number($('speed').value));}
+  function pause(){running=false;clearTimeout(timer);cancelSearch();renderHud();}
+  async function advance(){
+    if(!combat||combat.result||thinking)return;
+    viewFrame=null;const stamp=generation;thinking=true;renderHud();
+    let search;
+    try{search=await compute(R.copy(combat));}catch(e){if(stamp===generation){pause();notice('AI计算失败：'+e.message,true);}return;}
+    if(stamp!==generation||!search)return;
+    thinking=false;lastSearch=search.stats;
+    const result=R.act(combat,search.action);
+    if(!result.ok){pause();notice('结算错误：'+result.error,true);return;}
+    history.push(R.copy(combat));const frame=history.length-1;
+    for(const event of result.events)appendLog(event,frame);
+    renderBoard();renderHud();animate(result.events);
+    if(combat.result){pause();notice(combat.result==='draw'?'平局：'+(result.events.find(e=>e.type==='result')?.reason||'无法分出胜负'):
+      team(combat.winner)+'获胜。'+(R.invincibleLosses(combat).units.length?'无敌单位累计掉血：'+R.invincibleLosses(combat).total+'。':'')+'实际输出 A：'+combat.totals[0].damage+' / B：'+combat.totals[1].damage+'。可复盘或返回摆阵修改单位。');}
+    else notice(team(combat.side)+'行动 · 本回合剩余'+(R.ATTACK_LIMIT-combat.attacksUsed[combat.side])+'次攻击');
+  }
+  function start(){
+    if(!hasArmy(0)||!hasArmy(1)){notice('请在两边各放至少1个作战单位，掩体不算作战单位。',true);return;}
+    clearTimeout(timer);cancelSearch();lastSearch=null;combat=R.create(placement,Number($('first').value),walls);history=[R.copy(combat)];logRows=[];viewFrame=null;selectedCombatId=null;
+    $('log').replaceChildren();appendLog({type:'turn',side:combat.side,turn:1},0);
+    running=true;renderAll();notice('战斗开始。掩体允许己方穿射、阻挡敌方射击，可被摧毁；墙阻挡双方射线。');schedule();
+  }
+  $('start').addEventListener('click',start);
+  $('pause').addEventListener('click',()=>{if(running)pause();else{viewFrame=null;running=true;renderBoard();renderHud();schedule();}});
+  $('speed').addEventListener('change',()=>{persist();if(running)schedule();});
+  $('first').addEventListener('change',persist);
+  $('step').addEventListener('click',()=>{if(thinking)return;pause();if(viewFrame!==null&&viewFrame<history.length-1){viewFrame++;renderBoard();renderHud();}else advance();});
+  $('replay').addEventListener('click',start);
+  $('edit').addEventListener('click',()=>{pause();generation++;combat=null;history=[];logRows=[];viewFrame=null;selectedCombatId=null;$('fx').replaceChildren();$('log').innerHTML='<li class="empty-log">调整阵型或单位，再次开始战斗。</li>';renderAll();notice('已回到原阵型。点选棋子即可调整属性。');});
+  $('timeline').addEventListener('input',e=>{const frame=Number(e.target.value);pause();viewFrame=frame;renderBoard();renderHud();});
+  $('latest').addEventListener('click',()=>{viewFrame=null;renderBoard();renderHud();});
+  $('unit-form').addEventListener('input',scoreEditor);
+  $('unit-invincible').addEventListener('change',()=>{
+    const p=selectedPlacement();if(!p||combat)return;checkpoint();
+    if($('unit-invincible').checked)p.invincible=true;else delete p.invincible;
+    changed(p.invincible?'已开启此单位无敌：99体力，胜利时统计其掉血。':'已关闭此单位无敌，恢复原体力。');
+  });
+  $('unit-form').addEventListener('submit',e=>{e.preventDefault();if(combat)return;const p=selectedPlacement();if(!p)return;try{const c=readEditor();checkpoint();p.stats=c;changed('已更新'+coord(p)+'的单位。');}catch(e){notice(e.message,true);}});
+  $('save-unit').addEventListener('click',()=>{
+    if(combat||!$('unit-form').reportValidity())return;
+    try{const c=readEditor(),id='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);checkpoint();R.registerCard(id,c);customTemplates.push({id,...c});
+      const p=selectedPlacement();if(p){p.card=id;delete p.stats;}
+      selectedCard=id;changed('已保存“'+c.name+'”为新测试单位，刷新后仍可使用。');
+    }catch(e){notice(e.message,true);}
+  });
+  $('new-unit').addEventListener('click',()=>{selectedCard='infantry';selectedPos=null;erase=false;wallBrush=false;renderAll();fillEditor({name:'测试单位 '+(customTemplates.length+1),hp:4,atk:2,defense:0,move:1,range:1});$('selection-label').textContent='新模板';$('unit-name').focus();notice('填写属性后点击“另存为测试单位”。');});
+  $('fork-unit').addEventListener('click',()=>forkTemplate(stats(selectedPlacement()||{card:selectedCard})));
+  $('wall').addEventListener('click',()=>{wallBrush=!wallBrush;erase=false;selectedPos=null;renderAll();notice(wallBrush?'墙笔刷：点击或连续拖动设置障碍。':'恢复摆阵模式。');});
+  $('remove-unit').addEventListener('click',()=>{const p=selectedPlacement();if(!p||combat)return;checkpoint();placement=placement.filter(v=>v!==p);selectedPos=null;changed('已移除所选单位。');});
+  $('erase').addEventListener('click',()=>{erase=!erase;wallBrush=false;selectedPos=null;renderAll();notice(erase?'擦除模式：点选或拖动移除单位和墙。':'恢复摆阵模式。');});
+  $('undo').addEventListener('click',()=>{if(undoStack.length&&!combat){const old=undoStack.pop();placement=old.placement;walls=old.walls;customTemplates=old.templates;for(const id of Object.keys(R.cards))if(!R.builtinIds.includes(id))delete R.cards[id];for(const c of customTemplates)R.registerCard(c.id,c);if(!R.cards[selectedCard])selectedCard='infantry';selectedPos=null;changed('已撤销上一次改动。');}});
+  $('clear').addEventListener('click',()=>{if(combat)return;checkpoint();placement=[];walls=[];selectedPos=null;changed('单位和墙已清空，保存的测试单位仍保留。');});
+  $('mirror').addEventListener('click',()=>{if(combat)return;const left=placement.filter(p=>R.owner(p.x)===0),leftWalls=walls.filter(p=>R.owner(p.x)===0);if(!left.length&&!leftWalls.length){notice('先在左半场布置单位或墙。',true);return;}checkpoint();placement=[...left,...left.map(p=>({...R.copy(p),x:R.WIDTH-1-p.x}))];walls=[...leftWalls,...leftWalls.map(p=>({x:R.WIDTH-1-p.x,y:p.y}))];selectedPos=null;changed('已将左侧单位与墙镜像到右侧。');});
+  $('example').addEventListener('click',()=>{if(combat)return;checkpoint();placement=[
+    {card:'infantry',x:1,y:1},{card:'archer',x:0,y:3},{card:'cavalry',x:1,y:4},
+    {card:'infantry',x:4,y:1},{card:'archer',x:5,y:3},{card:'cavalry',x:4,y:4}];walls=[];selectedPos=null;changed('已摆放只包含原始三卡的示例阵型。');});
+  $('export').addEventListener('click',()=>download('三卡测试器-阵型.json',dataForSave()));
+  $('import').addEventListener('click',()=>$('import-file').click());
+  $('import-file').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{if(file.size>2*1024*1024)throw Error('阵型文件过大');const v=loadData(JSON.parse(await file.text()));notice('已导入'+placement.length+'个单位、'+customTemplates.length+'个测试模板。'+migrationNote(v));}
+    catch(e){notice('导入失败：'+e.message,true);}finally{$('import-file').value='';}
+  });
+  $('download-log').addEventListener('click',()=>download('三卡测试器-完整战报.json',{version:1,setup:dataForSave(),result:combat,invincibleLosses:R.invincibleLosses(combat),actions:logRows,frames:history}));
+  document.addEventListener('keydown',e=>{
+    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.code==='Space'){e.preventDefault();if(combat){if(running)pause();else if(!combat.result){viewFrame=null;running=true;renderHud();schedule();}}else start();}
+    if(!combat&&['1','2','3','4'].includes(e.key))setBrush(R.builtinIds[Number(e.key)-1]);
+    if(!combat&&(e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$('undo').click();}
+  });
+  window.ThreeCardLab={
+    get placement(){return R.copy(placement);},get state(){return combat?R.copy(combat):null;},
+    get walls(){return R.copy(walls);},
+    get templates(){return R.copy(customTemplates);},get running(){return running;},
+    get thinking(){return thinking;},get searchStats(){return lastSearch?{...lastSearch}:null;},
+    get historyLength(){return history.length;},start,pause,advance,loadData,dataForSave
+  };
+  // Delegate pointer drawing so replacing cells during a stroke keeps the gesture alive.
+  $('board').addEventListener('pointerdown',e=>{
+    if(combat||(!wallBrush&&!erase)||e.button!==0)return;
+    const cell=e.target.closest('.cell');if(!cell)return;e.preventDefault();checkpoint();painting=true;
+    lastPaint={x:Number(cell.dataset.x),y:Number(cell.dataset.y)};paintCell(lastPaint.x,lastPaint.y);
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!painting)return;e.preventDefault();const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('#board .cell');
+    if(!cell){lastPaint=null;return;}
+    const next={x:Number(cell.dataset.x),y:Number(cell.dataset.y)},from=lastPaint||next,n=Math.max(Math.abs(next.x-from.x),Math.abs(next.y-from.y),1);
+    for(let i=1;i<=n;i++)paintCell(Math.round(from.x+(next.x-from.x)*i/n),Math.round(from.y+(next.y-from.y)*i/n));
+    lastPaint=next;
+  },{passive:false});
+  document.addEventListener('pointerup',()=>{if(painting){painting=false;lastPaint=null;dragEnded=performance.now();}});
+  document.addEventListener('pointercancel',()=>{painting=false;lastPaint=null;});
+  try{const raw=localStorage.getItem(STORAGE);if(raw)loadData(JSON.parse(raw));else renderAll();}
+  catch(e){renderAll();notice('旧存档无法读取，可重新摆阵或导入备份。',true);}
+})();
+</script>
+</body>
+</html>

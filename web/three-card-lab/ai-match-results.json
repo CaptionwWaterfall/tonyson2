@@ -1,0 +1,279 @@
+{
+  "edition": "首次Minimax升级，补充步兵协同策略之前的对照记录",
+  "budget": {
+    "maxNodes": 6000,
+    "timeMs": "disabled",
+    "maxDepth": 12
+  },
+  "matches": [
+    {
+      "fixture": 0,
+      "newSide": 0,
+      "result": "victory",
+      "winner": 0,
+      "actions": 40,
+      "turn": 5,
+      "damage": [
+        14,
+        8
+      ],
+      "depthRange": [
+        1,
+        8
+      ],
+      "msRange": [
+        0.4,
+        125.3
+      ],
+      "nodes": 122760,
+      "opponentNodes": 51649
+    },
+    {
+      "fixture": 0,
+      "newSide": 1,
+      "result": "draw",
+      "winner": null,
+      "actions": 290,
+      "turn": 64,
+      "damage": [
+        13,
+        11
+      ],
+      "depthRange": [
+        6,
+        12
+      ],
+      "msRange": [
+        21.9,
+        487.1
+      ],
+      "nodes": 999983,
+      "opponentNodes": 361317
+    },
+    {
+      "fixture": 0,
+      "newSide": null,
+      "result": "victory",
+      "winner": 0,
+      "actions": 40,
+      "turn": 5,
+      "damage": [
+        14,
+        4
+      ],
+      "depthRange": [
+        1,
+        9
+      ],
+      "msRange": [
+        0.1,
+        103
+      ],
+      "nodes": 215426,
+      "opponentNodes": 117971
+    },
+    {
+      "fixture": 1,
+      "newSide": 0,
+      "result": "victory",
+      "winner": 0,
+      "actions": 60,
+      "turn": 9,
+      "damage": [
+        14,
+        13
+      ],
+      "depthRange": [
+        1,
+        12
+      ],
+      "msRange": [
+        0.1,
+        118
+      ],
+      "nodes": 158794,
+      "opponentNodes": 72575
+    },
+    {
+      "fixture": 1,
+      "newSide": 1,
+      "result": "victory",
+      "winner": 1,
+      "actions": 64,
+      "turn": 10,
+      "damage": [
+        10,
+        14
+      ],
+      "depthRange": [
+        1,
+        11
+      ],
+      "msRange": [
+        0.1,
+        129
+      ],
+      "nodes": 181533,
+      "opponentNodes": 84445
+    },
+    {
+      "fixture": 1,
+      "newSide": null,
+      "result": "victory",
+      "winner": 1,
+      "actions": 90,
+      "turn": 12,
+      "damage": [
+        10,
+        14
+      ],
+      "depthRange": [
+        1,
+        12
+      ],
+      "msRange": [
+        0.1,
+        142.9
+      ],
+      "nodes": 492248,
+      "opponentNodes": 242045
+    },
+    {
+      "fixture": 2,
+      "newSide": 0,
+      "result": "victory",
+      "winner": 0,
+      "actions": 64,
+      "turn": 10,
+      "damage": [
+        14,
+        12
+      ],
+      "depthRange": [
+        1,
+        12
+      ],
+      "msRange": [
+        0.2,
+        108
+      ],
+      "nodes": 154076,
+      "opponentNodes": 85861
+    },
+    {
+      "fixture": 2,
+      "newSide": 1,
+      "result": "victory",
+      "winner": 0,
+      "actions": 65,
+      "turn": 9,
+      "damage": [
+        14,
+        11
+      ],
+      "depthRange": [
+        2,
+        12
+      ],
+      "msRange": [
+        0.3,
+        117.7
+      ],
+      "nodes": 148026,
+      "opponentNodes": 84683
+    },
+    {
+      "fixture": 2,
+      "newSide": null,
+      "result": "victory",
+      "winner": 0,
+      "actions": 48,
+      "turn": 7,
+      "damage": [
+        14,
+        6
+      ],
+      "depthRange": [
+        1,
+        10
+      ],
+      "msRange": [
+        0.4,
+        104.5
+      ],
+      "nodes": 253571,
+      "opponentNodes": 120384
+    },
+    {
+      "fixture": 3,
+      "newSide": 0,
+      "result": "victory",
+      "winner": 0,
+      "actions": 180,
+      "turn": 33,
+      "damage": [
+        14,
+        13
+      ],
+      "depthRange": [
+        1,
+        11
+      ],
+      "msRange": [
+        0.8,
+        345.7
+      ],
+      "nodes": 415027,
+      "opponentNodes": 273987
+    },
+    {
+      "fixture": 3,
+      "newSide": 1,
+      "result": "victory",
+      "winner": 1,
+      "actions": 58,
+      "turn": 9,
+      "damage": [
+        8,
+        14
+      ],
+      "depthRange": [
+        1,
+        11
+      ],
+      "msRange": [
+        0.2,
+        113.1
+      ],
+      "nodes": 183274,
+      "opponentNodes": 69869
+    },
+    {
+      "fixture": 3,
+      "newSide": null,
+      "result": "victory",
+      "winner": 1,
+      "actions": 68,
+      "turn": 11,
+      "damage": [
+        10,
+        14
+      ],
+      "depthRange": [
+        1,
+        11
+      ],
+      "msRange": [
+        0.3,
+        123.4
+      ],
+      "nodes": 362310,
+      "opponentNodes": 178332
+    }
+  ],
+  "newVsOld": {
+    "wins": 6,
+    "losses": 1,
+    "draws": 1
+  }
+}

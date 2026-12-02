@@ -1,0 +1,264 @@
+{
+  "spear": {
+    "asset": "formation_spear.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/深入密林/鼠后围猎 2/assets/warden.png"
+  },
+  "bow": {
+    "asset": "formation_bow.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/深入密林/鼠后围猎 2/assets/ranger.png"
+  },
+  "horse": {
+    "asset": "formation_horse.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c802.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "wing": {
+    "asset": "formation_wing.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c1403.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "blade": {
+    "asset": "formation_blade.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/深入密林/鼠后围猎 2/assets/blade.png"
+  },
+  "armor": {
+    "asset": "formation_armor.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/深入密林/鼠后围猎 2/assets/warden.png"
+  },
+  "boots": {
+    "asset": "formation_boots.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/charger.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "scope": {
+    "asset": "formation_scope.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c404.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "wall": {
+    "asset": "formation_wall.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c1008.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "tower": {
+    "asset": "formation_tower.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c4700.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "camp": {
+    "asset": "formation_camp.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/gate.webp",
+    "crop": [
+      0.45,
+      0.18,
+      0.96,
+      0.84
+    ]
+  },
+  "trap": {
+    "asset": "formation_trap.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c805.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "bolt": {
+    "asset": "formation_bolt.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/archer.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "heal": {
+    "asset": "formation_heal.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/深入密林/鼠后围猎 2/assets/priest.png"
+  },
+  "march": {
+    "asset": "formation_march.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/charger.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "volley": {
+    "asset": "formation_volley.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c607.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "wind": {
+    "asset": "formation_wind.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c1400.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "repair": {
+    "asset": "formation_repair.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/gate10.webp",
+    "crop": [
+      0.45,
+      0.18,
+      0.96,
+      0.84
+    ]
+  },
+  "well": {
+    "asset": "formation_well.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/gate.webp",
+    "crop": [
+      0.45,
+      0.18,
+      0.96,
+      0.84
+    ]
+  },
+  "grass": {
+    "asset": "formation_grass.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/深入密林/鼠后围猎 2/assets/forest.jpg"
+  },
+  "road": {
+    "asset": "formation_road.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c802.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "ridge": {
+    "asset": "formation_ridge.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c1407.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "mud": {
+    "asset": "formation_mud.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c4300.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "wedge": {
+    "asset": "formation_wedge.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c1001.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "lance": {
+    "asset": "formation_lance.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c802.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "phalanx": {
+    "asset": "formation_phalanx.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c605.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "battery": {
+    "asset": "formation_battery.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c404.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "storm": {
+    "asset": "formation_storm.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c1400.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "escort": {
+    "asset": "formation_escort.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/hd/c11700.webp",
+    "crop": [
+      0.59,
+      0.055,
+      0.975,
+      0.79
+    ]
+  },
+  "battlefield": {
+    "asset": "formation_battlefield.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/battlefield.webp"
+  },
+  "back": {
+    "asset": "formation_back.webp",
+    "source": "/Users/bytedance/Desktop/Workspace/召唤师战争/game/art/back.webp"
+  }
+}

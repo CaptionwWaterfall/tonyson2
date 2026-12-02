@@ -1,0 +1,77 @@
+托尼生2 — 素材与许可
+
+本文件为单关卡交互演示。规则引擎、场景布局、武器、骑乘适配、
+界面与合成音效由本项目制作。角色肖像复用项目既有文件。
+
+骨骼角色与行走动画
+Grab3D — Elf / Armored Knight，Meshy 辅助制作。
+https://grab3d.com/models/characters/elf/
+https://grab3d.com/models/characters/armored-knight/
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+修改：队伍服色、独立骨骼实例、持械姿态、骑乘姿态与战斗动画适配。
+
+Three.js r170
+https://github.com/mrdoob/three.js
+Copyright © 2010–2024 three.js authors. MIT License.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+地表 PBR 材质
+ambientCG — Rock030, PavingStones149, Ground037, Tiles143.
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+https://ambientcg.com/a/Rock030
+https://ambientcg.com/a/PavingStones149
+https://ambientcg.com/a/Ground037
+https://ambientcg.com/a/Tiles143
+修改：颜色轻微调整；转为适合离线单文件的 JPG。
+
+天空与环境光照
+ambientCG — EveningSkyHDRI046B.
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+https://ambientcg.com/a/EveningSkyHDRI046B
+修改：EXR 转为内嵌 Radiance RGBE；由 Three.js RGBELoader 读取。
+
+坐骑几何与变形动画
+ROME / 3 Dreams of Black — Chris Milk, Google Data Arts Team.
+https://github.com/dataarts/3-dreams-of-black
+Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+由 Three.js 示例 Horse.glb 转换为内嵌几何；另制马具与骑乘姿态，作为兼容备用。
+
+海湾骏马 / Bay Horse
+Grab3D — https://grab3d.com/models/animals/horse/
+CC0 1.0 — https://grab3d.com/dl/horse/LICENSE.txt
+使用365,560三角形、1K PBR纹理的版本，另制马具、缩放与移动变形。
+素材来源说明：Meshy辅助生成基础模型和纹理，Grab3D在Blender中清理与校验。
+
+面部几何
+Infinite, 3D Head Scan by Lee Perry-Smith, based on work at triplegangers.com.
+CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+https://github.com/mrdoob/three.js/tree/r170/examples/models/gltf/LeePerrySmith
+修改：去除肩部、调整面部比例、量化几何及 UV；
+肤色贴图降低饱和度并缩小至 1K，法线贴图缩小至 1K。
+
+圣庭龙像
+© 1996 Stanford University Computer Graphics Laboratory.
+© 2017 Morgan McGuire's Computer Graphics Archive.
+https://graphics.stanford.edu/data/3Dscanrep/#acknowledge
+https://casual-effects.com/data
+龙像采用 Stanford Graphics Library 许可：
+允许非商业研究、免费镜像与再分发，并须署名。
+未经原作者许可，不得用于商业用途或作为销售产品的一部分。
+本演示中提取并量化了几何，改用自制青铜材质；未使用示例的布景。

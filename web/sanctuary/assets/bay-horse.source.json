@@ -1,0 +1,11 @@
+{
+  "source": "https://grab3d.com/dl/horse/horse-light.glb",
+  "page": "https://grab3d.com/models/animals/horse/",
+  "license": "CC0-1.0",
+  "license_url": "https://grab3d.com/dl/horse/LICENSE.txt",
+  "triangles": 365560,
+  "textures": 1024,
+  "origin": "AI-assisted: Meshy base mesh and textures, cleaned up and checked in Blender by Grab3D.",
+  "modifications": "Scaled to the game's saddle height; added tack and procedural movement deformation.",
+  "manifest_url": "https://grab3d.com/dl/horse/manifest.json"
+}

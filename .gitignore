@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# IDE / local
+.trae/
+.screenshots/
+.cache/
+
+# Local data
+*.db
+*.db-*

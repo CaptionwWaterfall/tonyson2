@@ -1,0 +1,37 @@
+/* User-authored card database and deck workbench. */
+.fc-editor,.fc-card-form{color:#e5e9e8;background:#151b20;border:1px solid #40504f;border-radius:4px;max-height:90dvh;overflow:auto;padding:26px;box-shadow:0 16px 80px #0008}
+.fc-editor{width:min(1150px,94vw)}
+.fc-editor::backdrop,.fc-card-form::backdrop{background:#071014b8}
+.fc-editor h2,.fc-card-form h2{font:600 26px "Songti SC",serif;margin:5px 0 12px}
+.fc-editor-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.fc-editor-head>button{flex-shrink:0;white-space:nowrap}
+.fc-editor-head small{color:#71b9ae;letter-spacing:.14em}
+.fc-editor p,.fc-card-form p{font-size:13px;color:#b0bebf;line-height:1.65;overflow-wrap:anywhere}
+.fc-editor button,.fc-card-form button,.fc-import-label{background:#212c31;border:1px solid #43575a;color:#e2e9e8;padding:9px 13px;cursor:pointer;font:inherit;border-radius:3px}
+.fc-editor button:hover,.fc-card-form button:hover{border-color:#79c4b7;background:#293d3d}
+.fc-editor button:disabled{opacity:.4;cursor:default}
+.fc-editor [data-save],.fc-card-form button[type=submit]{background:#245c56;border-color:#4a9186}
+.fc-editor input,.fc-editor select,.fc-card-form input,.fc-card-form select,.fc-card-form textarea{box-sizing:border-box;width:100%;min-width:0;color:#e5e9e8;background:#0e1519;border:1px solid #40504f;padding:9px;font:inherit;border-radius:3px}
+.fc-editor input:focus-visible,.fc-editor select:focus-visible,.fc-card-form :focus-visible{outline:2px solid #76c1b4;outline-offset:2px}
+.fc-editor-toolbar,.fc-editor-filters,.fc-editor-deck-tools,.fc-form-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.fc-import-label{position:relative;overflow:hidden}.fc-import-label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fc-editor-message{min-height:20px;margin:0}
+.fc-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}
+.fc-editor-filters{position:sticky;top:-26px;background:#151b20;padding:12px 0;margin:0;z-index:1;flex-wrap:nowrap}
+.fc-editor-filters input{flex:1}.fc-editor-filters select{width:140px}
+.fc-database-row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid #304043}
+.fc-database-row small{color:#8ca6a6}.fc-database-row h3{font:600 18px "Songti SC",serif;margin:6px 0}
+.fc-database-row p{margin:5px 0}.fc-db-stats{color:#e0e8e6!important;font-variant-numeric:tabular-nums}
+.fc-db-controls{display:grid;gap:12px}.fc-quantity{display:flex;align-items:center;gap:4px}
+.fc-quantity button{padding:6px 8px}.fc-quantity input{width:58px;text-align:center}
+.fc-deck-editor{border-left:1px solid #304043;padding-left:24px}
+.fc-deck-editor label,.fc-card-form label{display:grid;gap:7px;font-size:13px;margin:10px 0}
+.fc-deck-total{display:grid;gap:5px;border-top:1px solid #43575a;border-bottom:1px solid #43575a;padding:18px 0}
+.fc-deck-total strong{font-size:38px;font-weight:500}.fc-deck-total small{font-size:16px;color:#8ba1a1}
+.fc-deck-total span{font-size:13px;color:#ce9292}.fc-deck-total[data-valid=true] span{color:#79c4b7}
+.fc-deck-summary p{display:flex;justify-content:space-between;gap:15px;margin:8px 0}
+.fc-card-form{width:min(560px,94vw)}.fc-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.fc-form-grid p{grid-column:1/-1}.fc-card-form [data-error]{color:#e49b9b}
+.fc-form-actions{justify-content:flex-end}.fc-form-actions [data-delete]{margin-right:auto}
+.fc-unit-hover [data-equipment]{display:block;margin-top:5px}
+@media(max-width:700px){.fc-editor,.fc-card-form{padding:16px;width:96vw;max-height:95dvh}.fc-editor-layout{grid-template-columns:1fr}.fc-deck-editor{border-left:0;border-top:1px solid #304043;padding:18px 0 0}.fc-database-row{grid-template-columns:minmax(0,1fr) 112px;gap:10px}.fc-quantity input{width:42px}.fc-editor-head{gap:12px}.fc-editor h2{font-size:21px}.fc-editor-filters{top:-16px}.fc-form-grid{gap:0 10px}}

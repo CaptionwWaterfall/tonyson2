@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "expected_count": 23,
+  "model_disclosure": "GPT Image identity could not be verified. The eleven newly generated/revised final illustrations use GenerateImage; twelve retained images have no recovered generation receipt. No images are represented as verified GPT output.",
+  "integration": "scripts/build_sanctuary.py embeds all 23 named illustrations as WebP data URLs; hand, preview and board use matching formation_<card_id> keys.",
+  "cards": [
+    {
+      "number": 1,
+      "name": "地",
+      "id": "tony_land",
+      "reference_scene": "一座坐落于海岛山坡的古老供能泉眼。碎裂的浅灰石台围住一小池清澈泉水，池底天然晶石散发柔和的暖光，细小光粒从泉水升起。远方是被海雾遮住的海湾与低矮营地。近景有湿润苔藓、野草和被雨水磨旧的石块。清晨斜光照亮泉眼，突出它朴素、可被摧毁、为军队提供资源的实物性质。环境主体，无人物抢占画面，无科幻装置。",
+      "file": "tony_land.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "16df48e1dd11ff2629311c8378100bb8ad5fb59fff100e3c8a78576549dbdfa4",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_land",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.049309+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 2,
+      "name": "一级步兵",
+      "id": "tony_infantry1",
+      "reference_scene": "黑发成年女步兵刚踏上湿润的海岛石阶，单手握住朴素短剑，另一手持小型木铁圆盾。轻铁甲带着使用痕迹，暗红内衬被海风扬起。她警觉地望向画外前路，姿态稳健而未显老练。低视点三分之四构图，中景有被雾遮住的营地，暖晨光划过脸颊与剑刃，水彩海雾包裹背景。不要夸张重甲或巨大武器。",
+      "file": "tony_infantry1.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "c0ed34ced4f8d37ddb9b6ae56d7e36569b83c3d288609784ce43aa1fe1363bdf",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_infantry1",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.058009+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 3,
+      "name": "二级步兵",
+      "id": "tony_infantry2",
+      "reference_scene": "与一级步兵相同的成年女战士，穿上较完整的胸甲与肩甲，在雨后的石垒缺口向前挥剑。圆盾架在身侧，飞起的碎石与衣摆表现冲锋重量。黑发低马尾、暗红内衬和肩带保持连续性。她的神情坚定，剑刃与面部为主焦点，背景有模糊友军与海边残垣。暖光穿过阴云，金属反光克制。",
+      "file": "tony_infantry2.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "34ae0a4f9bed484a1b541869684f094a44e52f73787a549631d80d6e1ffd1119",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_infantry2",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.067219+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 4,
+      "name": "三级步兵",
+      "id": "tony_infantry3",
+      "reference_scene": "同一位黑发成年女战士成长为重装老兵，披着暗红色短战披，磨旧的层叠铁甲和大型盾牌显示丰富战斗经历。她站在崩裂的石桥上迎击前方敌人，身体形成可靠的防守姿态，短剑蓄势。画面通过盔甲重量、沉稳目光和石桥残骸表现高体力，而非用巨型肌肉或不合理武器。风暴海湾在身后展开，一束暖光照亮她的面部。",
+      "file": "tony_infantry3.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [
+        {
+          "backup": "/tmp/card-art-replaced-20261202/tony_infantry3.jpg",
+          "reason": "Recomposed as a grounded side-on shield advance on a coastal bridge."
+        }
+      ],
+      "sha256": "b43906e8bf0f571671bd6e0ff0011e1907c94f5d20c50f7611d3b68f692c2a22",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_infantry3",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.082542+00:00",
+        "notes": "Recomposed as a grounded side-on shield advance on a coastal bridge.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 5,
+      "name": "刀",
+      "id": "tony_knife",
+      "reference_scene": "一把锋利但朴素的单刃战刀斜放在野战营地的木箱与暗红布料上。刀柄缠着旧皮革，钢刃呈现手工锻造纹理与少量战损。近景视角，刀尖朝向画面上方，斜射阳光在刃口留下一道细亮线。背景隐约可见磨刀石、皮鞘与潮湿草地。强调真实锋利感与可用的兵器结构，无神圣光环。",
+      "file": "tony_knife.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "a83b8e325bdeac4b4b8cd7b3a7f0d56d8e800482d179e1b26e3203edfe200b95",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_knife",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.091419+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 6,
+      "name": "步兵弹射块",
+      "id": "tony_launch",
+      "reference_scene": "两块嵌入古老石路的矮方形符石踏板，一前一后错落在画面中。前方踏板受到一名成年女步兵踏击后释放柔和的风纹，将她向前上方托起；她握剑保持平衡，披肩与黑发随加速扬起。后方踏板清晰可见但仍未启动。光纹贴近石面，画面清楚表现两块实体踏板与快速机动，不画现代蹦床、机械炮台或界面箭头。",
+      "file": "tony_launch.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "62f98d38a53c896418213f4bfb733ce4a0e0be72692ba9ea6f05c95d929fde06",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_launch",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.100538+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 7,
+      "name": "炮杖",
+      "id": "tony_staff",
+      "reference_scene": "一件原创古代魔法兵器：长木杖与小型铸铁炮管精巧结合，金属箍、旧皮握柄和一枚晶石构成可信的结构。一只戴皮手套的成年战士手臂举起炮杖，炮口凝聚紧致的琥珀色魔力，远处海雾被一条细长光线划开。兵器占据视觉中心，背景为海崖石垒。显示炮击与长距离瞄准的潜力，无现代枪械配件。",
+      "file": "tony_staff.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "ea5845ed439889e01a6121bc538f4d35cb1a4593ea3903db1a87b099c7a9c6c3",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_staff",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.107450+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 8,
+      "name": "过滤抽卡",
+      "id": "tony_filter",
+      "reference_scene": "成年军团女术士在海边野战桌前施展筛选魔法，三张没有文字的古老羊皮纸符片悬浮在她面前。中央一片被她用两指选中，柔和暖光汇聚其上；另外两片与桌上其余符片正在卷入一股安静的环形风流。桌面有战术物件但没有可读文字。构图让三个候选与一个选中结果清晰可辨，魔法轻盈，纸张边缘呈现水彩渗化。",
+      "file": "tony_filter.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "5c4cc6411ad549a2f57c0eabb15b6d6ff2a437cf8725aadd0797c35129249fb2",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_filter",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.115813+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 9,
+      "name": "步兵战术·步兵攻击",
+      "id": "tony_tactics_attack",
+      "reference_scene": "三名成年女步兵在海岛石路上协同突进，领头战士握剑前冲，后方两人以盾与剑掩护侧翼。暗红内衬与深灰甲胄统一军团视觉。一道短暂的暖光战术祝福环绕剑刃与脚下，清楚表达攻击强化与移动加速。衣摆和尘土形成向前的动态，步伐真实，重点是团队的同回合爆发；无永久变身、无漂浮属性数字。",
+      "file": "tony_tactics_attack.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "cd431529ba8409f6bf11109b7ca1c79ad33a03af69fc2c00b61d46ac71f8c25a",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_tactics_attack",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.125292+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 10,
+      "name": "步兵战术·步兵置换",
+      "id": "tony_tactics_swap",
+      "reference_scene": "两名装备相同军团风格的成年女步兵分别位于石垒前方和后方，浅银与淡金的魔法丝带交叉连接两人的脚下，她们的身体边缘各出现一层短暂的水彩残影，表现瞬间交换站位。前方战士受战损，后方战士举盾准备接替。远处有一枚从旧战场土壤中重新亮起的符片作为回收意象，保持次要。画面不是复制同一个人物，也不使用箭头或棋盘格。",
+      "file": "tony_tactics_swap.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "7974891d01cebe1adea8cd8016bc75568020253f2f28f1650ed215f93b603431",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_tactics_swap",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.138759+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 11,
+      "name": "神刀",
+      "id": "tony_divine",
+      "reference_scene": "一把古老神圣单刃长刀悬于破损石祠之上，细腻的银钢刃与淡金色刃纹在侧光中显现。刀身结构适合真实使用，握柄缠深色丝带。少量温润金光从刃口渗出，石祠周围水面与白色花瓣轻微震动，表现可继续积蓄力量。主物件精细、背景柔软，庄严而唯美，不做巨大霓虹能量剑。",
+      "file": "tony_divine.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "938da3e526f3f7c250ddf30842891758e5b6c65e1803a111422c5bf78d395655",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_divine",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.147543+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 12,
+      "name": "生存套件",
+      "id": "tony_survival",
+      "reference_scene": "打开的野战皮革装备包置于石墙下，包内有折叠的轻型护甲片、整齐绷带、药草和小型水壶。成年战士戴手套的双手正在为一条受伤手臂缠上绷带，旁边备用护甲反射清晨柔光。道具与手部占据中心，水彩背景中隐约有营火和海雾。强调保护与维持生命，不出现现代医疗设备或血腥伤口。",
+      "file": "tony_survival.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [
+        {
+          "backup": "/tmp/card-art-replaced-20261202/tony_survival.jpg",
+          "reason": "Recomposed as an equipment still life: bandages, medicine, flask and protective armor. Removed malformed arm scene."
+        }
+      ],
+      "sha256": "2245f72926976d8155374cfacfe3eca5fe1798698472fd98b1df461cffe897bf",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_survival",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.158441+00:00",
+        "notes": "Recomposed as an equipment still life: bandages, medicine, flask and protective armor. Removed malformed arm scene.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 13,
+      "name": "一级弓兵",
+      "id": "silica_archer1",
+      "reference_scene": "栗色长辫的成年女弓手站在海岛林地边缘，森林绿披肩、象牙白内衬与旧皮护腕，握着朴素但修长的木弓。她侧身观察远处石路，尚未放箭，修长弓形和真实弓弦结构清晰。潮湿蕨叶与树干形成近景框景，背后海雾柔软。自然冷光配一束温暖面部光，人物有轻微日系角色轮廓，整体为细腻手绘。",
+      "file": "silica_archer1.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "cfa4136eae09c52bfb1697b6c90ee98cefa4f2239fb432f4ea6c4965c9d6f3ed",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_archer1",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.169585+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 14,
+      "name": "二级弓兵",
+      "id": "silica_archer2",
+      "reference_scene": "同一位栗色长辫成年女弓手，在海崖石垒上拉满层压长弓，视线沿着箭杆瞄准远方。森林绿披肩与护腕保持一致，增加精致但实用的轻型胸甲。弓弦接触与手指位置准确，箭头不遮面。背景为远近相叠的海岛山脊，空气透视突出远射能力，海风拉动披肩，冷暖光影自然。",
+      "file": "silica_archer2.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "inherited_local_file",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Reference scene is not proof of the exact historical generation prompt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "e507eaa72ede4c15260a9551ee93e22cdd582ce4db5b670dd3978de2ac3b587c",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_archer2",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.178460+00:00",
+        "notes": "Reviewed in the existing illustration contact sheet; retained.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 15,
+      "name": "三级弓兵",
+      "id": "silica_archer3",
+      "reference_scene": "同一位栗色长辫成年女弓手成为精锐射手，站在风蚀高塔的断墙旁即将释放一箭。更精良的层压战弓、旧铜护甲细节和深绿披肩体现升级，脸部保持相同角色。箭杆与前臂形成强而清晰的斜线，落叶和海雾在风中飘散。目光沉稳，场景广阔，箭尖仅有极少暖光，避免现代狙击枪构图。",
+      "file": "silica_archer3.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [
+        {
+          "file": "silica_archer3.candidate.jpg",
+          "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image",
+          "request_url": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Original%20fantasy%20tactical%20card-game%20illustration%2C%20standalone%20art%20for%20the%20Island%20TCG%20web%20game%3A%20refined%20Magic%20the%20Gathering-like%20narrative%20fantasy%20painting%20with%20only%20subtle%20Yu-Gi-Oh-like%20character%20silhouette%20design%2C%20entirely%20original%20adult%20characters.%20Traditional%20oil%20paint%20focal%20subjects%20with%20translucent%20watercolor%20sea%20mist%20and%20sky%2C%20visible%20selective%20brushwork%2C%20luminous%20glazing%2C%20restrained%20impasto%20highlights%2C%20painterly%20lost-and-found%20edges%2C%20natural%20anatomy%20and%20material%20weight.%20NOT%20a%20photograph%2C%20NOT%20a%20glossy%203D%20render%2C%20NOT%20an%20anime%20screenshot.%20Maritime%20island%20world%20of%20weathered%20limestone%2C%20wet%20vegetation%2C%20distant%20sea%20and%20old%20fortifications.%20Sophisticated%20muted%20forest%20green%2C%20slate%20blue%20and%20warm%20ochre%20palette%3B%20dramatic%20but%20believable%20warm-cool%20lighting%2C%20layered%20atmospheric%20depth%2C%20one%20immediately%20readable%20focal%20story%2C%20elegant%20asymmetrical%20composition.%20Portrait%203%3A4%20full%20bleed%2C%20important%20face%2C%20hands%20and%20object%20within%20central%2070%20percent%2C%20generous%20breathing%20room%20around%20weapons%2C%20readable%20at%20card%20thumbnail%20scale.%20No%20text%2C%20no%20letters%2C%20no%20numbers%2C%20no%20UI%2C%20no%20card%20frame%2C%20no%20logos%2C%20no%20signature%2C%20no%20watermark.%0A%0AThe%20same%20adult%20woman%20archer%20as%20earlier%20ranks%3A%20chestnut%20brown%20long%20braid%2C%20forest-green%20cloak%2C%20ivory%20undershirt%2C%20worn%20leather%20bracers%3B%20now%20an%20elite%20with%20restrained%20old-bronze%20shoulder%20armor.%20She%20stands%20sideways%20beside%20a%20broken%20coastal%20watchtower%20at%20late%20afternoon.%20Waist-up%20three-quarter%20profile%20with%20her%20calm%20mature%20face%20near%20upper%20center%2C%20she%20draws%20ONE%20finely%20laminated%20wooden%20war%20bow%20to%20her%20cheek%2C%20aiming%20slightly%20upward%20toward%20left.%20Left%20hand%20grips%20the%20bow%20center%2C%20right%20fingers%20draw%20the%20nocked%20end%20of%20ONE%20arrow%20and%20taut%20string%2C%20arrowhead%20at%20left%20and%20feather%20fletching%20only%20beside%20the%20right%20hand%2C%20accurate%20single%20shaft%20and%20two%20bow%20limbs.%20Whole%20bow%20fits%20within%20image.%20An%20expressive%20sweep%20of%20green%20cloth%2C%20windblown%20leaves%2C%20distant%20islands%20through%20watercolor%20fog.%20Tiny%20amber%20light%20at%20the%20steel%20arrow%20tip%2C%20no%20energy%20beam.%20Distinct%20elite%20armor%20but%20recognizable%20same%20braid%2C%20ivory%20linen%20and%20green%20cape%2C%20no%20modern%20scope%20or%20extra%20strings.&image_size=portrait_4_3",
+          "model": null,
+          "model_status": "not_disclosed_by_service",
+          "actual_prompt": "Original fantasy tactical card-game illustration, standalone art for the Island TCG web game: refined Magic the Gathering-like narrative fantasy painting with only subtle Yu-Gi-Oh-like character silhouette design, entirely original adult characters. Traditional oil paint focal subjects with translucent watercolor sea mist and sky, visible selective brushwork, luminous glazing, restrained impasto highlights, painterly lost-and-found edges, natural anatomy and material weight. NOT a photograph, NOT a glossy 3D render, NOT an anime screenshot. Maritime island world of weathered limestone, wet vegetation, distant sea and old fortifications. Sophisticated muted forest green, slate blue and warm ochre palette; dramatic but believable warm-cool lighting, layered atmospheric depth, one immediately readable focal story, elegant asymmetrical composition. Portrait 3:4 full bleed, important face, hands and object within central 70 percent, generous breathing room around weapons, readable at card thumbnail scale. No text, no letters, no numbers, no UI, no card frame, no logos, no signature, no watermark.\n\nThe same adult woman archer as earlier ranks: chestnut brown long braid, forest-green cloak, ivory undershirt, worn leather bracers; now an elite with restrained old-bronze shoulder armor. She stands sideways beside a broken coastal watchtower at late afternoon. Waist-up three-quarter profile with her calm mature face near upper center, she draws ONE finely laminated wooden war bow to her cheek, aiming slightly upward toward left. Left hand grips the bow center, right fingers draw the nocked end of ONE arrow and taut string, arrowhead at left and feather fletching only beside the right hand, accurate single shaft and two bow limbs. Whole bow fits within image. An expressive sweep of green cloth, windblown leaves, distant islands through watercolor fog. Tiny amber light at the steel arrow tip, no energy beam. Distinct elite armor but recognizable same braid, ivory linen and green cape, no modern scope or extra strings.",
+          "requested_image_size": "portrait_4_3",
+          "generated_at": "2026-12-01T16:00:34.540Z",
+          "response_headers_file": "/var/folders/92/ycdt20mx7634y49x_yl1vmw00000gn/T/card-art-silica_archer3-dnPucB/headers.txt",
+          "response_headers": "HTTP/2 302 \r\ndate: Tue, 01 Dec 2026 16:00:34 GMT\r\ncontent-type: application/json\r\ncontent-length: 47\r\nlocation: https://lf-cdn.trae.com.cn/obj/trae-ai-image/page_image/default.jpeg\r\nx-tt-logid: 202612020000346BF0232CA9FDC355BAA5\r\nserver-timing: inner; dur=15,tt_agw; dur=7\r\nx-tt-trace-host: 014b5de2720e6a73602b9ab25f543165a27b1e3eac863d1cff65010ee27cb5581e7b152c9c271a905375802bb459fe545387183d95931018bf43f1d65046bc9297bf604d3cb312dbfce513d6d36bc9c243\r\nx-tt-trace-tag: id=00;cdn-cache=miss\r\nx-tt-trace-id: 00-2612020000346BF0232CA9FDC355BAA5-7FEE274A5BE6A27E-00\r\nserver: TLB\r\n\r\nHTTP/2 200 \r\nlast-modified: Fri, 12 Sep 2025 12:48:33 GMT\r\netag: \"19a0b822edb11957055e4588c2159058\"\r\ncontent-type: image/jpeg\r\nx-tt-trace-host: 011985fb6030b7a12bbec4aea6307150933b69e41462b4104bfc766793faa85ac7403aa744d2f9eb4b7fb5b9a2d0b054b4e1e1f945b03e71f337526d53168d12642c5467f4f0f16a0fd60713469b6419cf2b9876d93cbeed8248a02cf7f431e806\r\ncache-control: max-age=2592000\r\ncontent-length: 176626\r\naccept-ranges: bytes\r\nx-nws-log-uuid: 16897442494136806702\r\nserver: Lego Server\r\ndate: Tue, 01 Dec 2026 16:00:34 GMT\r\nx-cache-lookup: Cache Hit\r\nserver-timing: cdn-cache;desc=hit, edge;dur=4\r\nx-tt-supplier-id: 0_27\r\ntiming-allow-origin: *\r\naccess-control-allow-headers: range\r\naccess-control-allow-methods: GET,HEAD,POST,OPTIONS\r\naccess-control-max-age: 3600\r\naccess-control-allow-origin: *\r\naccess-control-expose-headers: Content-Length,Content-Range,content-type,expires,last-modified,via,x-response-cache,X-Cache\r\naccess-control-allow-credentials: true\r\nx-response-cinfo: 240e:38c:8de4:5b00:5163:79e9:a89e:f0f4\r\nx-cdn-cache: Hit from oc\r\nx-tt-trace-tag: id=11;cdn-cache=hit;type=static\r\n\r\n",
+          "sha256": "e330cd023298a812503e10a067a3f88e1cbc094f37f6fd2a88fdb6799495b37e",
+          "backup": "/var/folders/92/ycdt20mx7634y49x_yl1vmw00000gn/T/card-art-rejected-0ta6Ng/silica_archer3.candidate.jpg",
+          "reason": "Service returned the known 176626-byte generating placeholder; not artwork."
+        },
+        {
+          "backup": "/tmp/card-art-replaced-20261202/silica_archer3.jpg",
+          "reason": "Revised the foreground arrow-feather error; archery gesture remains stylized."
+        }
+      ],
+      "sha256": "af34d70dbc7fc85d70c8e56a1385155f40d59fae92f10153f40e9e3f756f7f80",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_archer3",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.217108+00:00",
+        "notes": "Revised the foreground arrow-feather error; archery gesture remains stylized.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 16,
+      "name": "同盟弓兵",
+      "id": "silica_ally",
+      "reference_scene": "一名独立的成年女同盟弓手居于中央，左右两名军团弓手在很近的位置同时掩护她。三张弓的线条构成协调而不拥挤的扇形，中央人物正准备出箭。三人的森林绿衣装有共同元素但面孔与姿态不同。细小柔光从两侧友军汇向中央箭尖，表现邻近同伴带来的力量。背景为海岛石堡庭院，避免把人数画成大军。",
+      "file": "silica_ally.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "e5ce27a1124589b7c87a7f9b921388957bcd2d5fbd34f9c5999943fe27cbb3bc",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_ally",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.272847+00:00",
+        "notes": "Three allied archers with distinct foreground and background positions.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 17,
+      "name": "壁垒设置",
+      "id": "silica_wall",
+      "reference_scene": "成年女军团术士在潮湿石地上抬手，三段低矮石质壁垒刚从地面升起，泥土碎块与苔藓仍贴在石面。三段石墙前后错落，墙顶有短暂柔光轮廓；墙后的一名女弓手透过浅淡符纹准备射击。清晰表现三次石墙设置及友军通路，实体结构厚重、魔法轻柔。无蓝色透明科技护盾。",
+      "file": "silica_wall.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [
+        {
+          "backup": "/tmp/card-art-replaced-20261202/silica_wall.jpg",
+          "reason": "Revised to exactly three separated stone barricades in an open coastal meadow."
+        }
+      ],
+      "sha256": "0419a72e5684c69780e47a4f951126ebbfd9a098b99c97c9caec634420213bf9",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_wall",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.288357+00:00",
+        "notes": "Revised to exactly three separated stone barricades in an open coastal meadow.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 18,
+      "name": "壁垒设置2",
+      "id": "silica_wall2",
+      "reference_scene": "一处更完整的海岛石垒阵地正在被加固，六段清楚分开的石质墙段形成纵深防线，其中一段在原有矮墙上继续升高。成年女术士在前景控制地面符光，友军弓手在高处准备射击。高低墙体、灰石断面与新鲜翻土可辨；画面规模比壁垒设置明显扩大，但不画巨城。阴云间的温暖光线映照坚实墙面。",
+      "file": "silica_wall2.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "81b627a8dd99de981dc9e19752a528ccc92c5ec7f6e600878a60de6c1a6275fc",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_wall2",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.307559+00:00",
+        "notes": "Layered limestone field fortification with a reinforced taller segment.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 19,
+      "name": "高地哨站",
+      "id": "silica_outpost",
+      "reference_scene": "建在海崖高处的小型石木哨站，厚石护墙环绕一处高射台。成年女弓手站在墙体保护之内，从开口观察海岛道路，只有上半身和长弓露出。哨站的护墙与她形成紧密关系，体现设施保护同格单位。近景岩石与小路、远景海湾和低雾组成层次。哨站紧凑、可被摧毁，无巨大城堡。",
+      "file": "silica_outpost.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "31e8ccee1a66a8bd28659f5c581471adab494d0b8ea9f2d44c0f69a68e796cb1",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_outpost",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.317834+00:00",
+        "notes": "Archer visibly sheltered within the stone-and-timber outpost.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 20,
+      "name": "毒弓",
+      "id": "silica_poison",
+      "reference_scene": "一张精巧的古木战弓被成年弓手握在前景，箭头上有少量深绿色药液与薄薄的烟雾，几片真实药草绑在箭囊边。弓的材质、弓弦与握持准确，毒素集中在箭尖，颜色深沉克制。背景模糊的海岛林地中，一个被箭擦伤的敌方轮廓正在退避。突出持续毒伤的危险，避免荧光绿液体覆盖全图或夸张骷髅。",
+      "file": "silica_poison.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "75e9236494f8dcd01ff1750c554b898e368adbf67b84504138e731f2b66cf927",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_poison",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.328290+00:00",
+        "notes": "Readable bow and emerald poison arrow still life.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 21,
+      "name": "大风",
+      "id": "silica_gale",
+      "reference_scene": "海崖阵地上，一股强风从画面前方向远处卷去，三名成年敌方战士被迫踉跄后退，身体重量与抵抗姿势真实。斗篷、落叶、碎尘和水彩海雾共同描绘风向，末端被石墙与峭壁边界打断。前景成年女施法者以低姿态稳定身体，远方战士保持较小比例。表现强制退位，不表现撞击爆炸或血腥伤害。",
+      "file": "silica_gale.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "9083a1a62f34f68bde0aaaf42f37e4e489c379677cd2f3c23ff4aa02ad1eb8e1",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica_gale",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.339675+00:00",
+        "notes": "Caster and three infantry on a coastal causeway with wind effects.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 22,
+      "name": "西莉卡",
+      "id": "silica",
+      "reference_scene": "原创成年女弓兵统领西莉卡，栗金色长发编成半束辫，森林绿披肩覆于精致旧银轻甲，目光冷静。她立于海岛壁垒的缺口，持一张造型精巧而实用的长弓，另一手将一块从破损土石中浮起的古老壁垒符片收回。长弓、面部与符片构成三个清楚焦点。身后有被海雾遮住的军团弓手与高地哨站，晨光让绿披肩边缘温润，统领气质来自姿态而非巨大魔法翅膀。",
+      "file": "silica.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "254633a436c0285724489bd03e202442fdfb80abb97be1ee6664ffb64546417d",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_silica",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.350717+00:00",
+        "notes": "Distinct archer commander with green cloak, bow and returning stone tablet.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    },
+    {
+      "number": 23,
+      "name": "托尼生",
+      "id": "tony_commander",
+      "reference_scene": "原创成年女性步兵统领托尼生，黑色长发束起，深灰重甲配暗红战披，磨旧的金属甲片与古铜扣带显示久经战斗。她立于被攻破的海岛石垒门前，单手持剑，另一手从随身战术袋取出一枚没有文字的羊皮符片；炮杖斜挂身侧，表现入场可选择战术或兵器。背景两名步兵刚完成掩护交接，保持次要，不表现祭品伤亡。画面沉稳有压迫感，暖光擦过面部与剑刃，海雾与雨后的石路形成水彩层次。",
+      "file": "tony_commander.jpg",
+      "status": "illustration_available_visually_inspected",
+      "source": "GenerateImage tool",
+      "model": null,
+      "actual_prompt": null,
+      "prompt_provenance": "Exact submitted English prompt is in the conversation's GenerateImage tool call. reference_scene is the design brief, not a generation receipt.",
+      "user_approval": "pending",
+      "history": [],
+      "sha256": "dc60dc343bb30c0248caed36f100eb58cea7bbf4b65a5f8d9170cb008bec12fd",
+      "dimensions": [
+        1680,
+        2240
+      ],
+      "game_asset": "formation_tony_commander",
+      "model_status": "not_disclosed_by_tool",
+      "requested_image_size": "portrait_4_3",
+      "visual_review": {
+        "at": "2026-12-01T16:16:08.361492+00:00",
+        "notes": "Distinct armored infantry commander with sword, tactics and cannon staff.",
+        "limitations": "A small AI-generation mark is visible on service outputs; image appearance is subject to user review."
+      }
+    }
+  ],
+  "available_count": 23,
+  "updated_at": "2026-12-01T16:16:08.361500+00:00"
+}

@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const ctx=vm.createContext({});
+vm.runInContext(['rules.js','legacy-maps.js','content.js','monte-carlo.js'].map(n=>fs.readFileSync(path.join(__dirname,'../web/sanctuary',n),'utf8')).join('\n')+';globalThis.API={R:GameRules,C:SanctuaryContent,MC:SanctuaryMonteCarlo};',ctx);
+const {R,C,MC}=ctx.API,p=C.defaults(),mapId=p.activeMap;
+const a=MC.game(p,mapId,771),b=MC.game(p,mapId,771);
+assert.deepEqual(a,b);assert(a.searches>=4);assert(a.actions>10);
+assert(Object.values(a.unitSearches).every(n=>n>0));assert.equal(Object.values(a.unitSearches).reduce((a,b)=>a+b,0),a.searches);
+const strong=C.clone(p);strong.maps[0].enemyStrength=2;
+const state=R.create(1,strong,mapId);
+assert.equal(R.unit(state,'warden').maxHp,96);
+assert.deepEqual(R.restore(R.serialize(state)).units.map(u=>u.maxHp),state.units.map(u=>u.maxHp));
+strong.maps[0].enemyStrength=0;assert(C.validate(strong).length);
+const progress=[],batch=MC.batch(p,mapId,{games:4,seed:445},x=>progress.push(x));
+assert.equal(progress.length,4);assert.equal(batch.wins+batch.losses+batch.draws,4);assert.equal(progress[3].completed,4);
+assert(MC.tune(1,.8)>1);assert(MC.tune(1,.2)<1);
+const empty=C.clone(p);empty.activeMap='empty';empty.maps=[{...C.clone(p.maps[0]),id:'empty',goal:'clear',scenery:'blueprint',enemies:[],objects:[],connections:[]}];
+assert.equal(MC.game(empty,'empty',99).outcome,'victory');
+console.log('PASS deterministic per-unit Monte Carlo, legal campaigns, strength restore, progress, limits, empty map');

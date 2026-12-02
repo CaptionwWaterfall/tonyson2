@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>三卡对战测试器 · 6×6</title>
+  <style>/* LAB_STYLE */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">＋</span><div><h1>三卡对战测试器</h1><p>摆阵、对打、调整你的单位。</p></div></div>
+    <div class="toolbar">
+      <label class="compact-control">先手<select id="first"><option value="0">A方</option><option value="1">B方</option></select></label>
+      <label class="compact-control">速度<select id="speed"><option value="700">1×</option><option value="180" selected>4×</option><option value="20">极速</option></select></label>
+      <button id="start" class="primary" disabled>开始战斗 <span aria-hidden="true">↗</span></button>
+      <button id="pause" class="primary" hidden>暂停</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="palette panel">
+      <div class="panel-heading"><h2>单位库</h2><span class="micro">选择 → 点格子</span></div>
+      <div id="templates" class="templates" aria-label="可放置的单位"></div>
+      <div class="palette-tools">
+        <button id="new-unit" class="secondary">＋ 自定义测试单位</button>
+        <button id="wall">墙／障碍笔刷</button>
+        <div class="button-pair"><button id="erase">擦除</button><button id="undo" disabled>撤销</button></div>
+        <button id="mirror">左阵镜像到右侧</button>
+        <div class="button-pair"><button id="example">示例阵型</button><button id="clear">清空棋盘</button></div>
+      </div>
+      <div class="library-bottom">
+        <div class="button-pair"><button id="export">导出阵型</button><button id="import">导入阵型</button></div>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <p id="save-status" class="micro">阵型与新单位自动保存在此浏览器。</p>
+      </div>
+    </aside>
+    <section class="arena-panel" aria-label="对战棋盘">
+      <div class="armies">
+        <div class="army a"><span class="team-dot"></span><strong>A方</strong><span id="army-a">0单位 · 0体力</span></div>
+        <span class="round-status" id="round">自由摆阵</span>
+        <div class="army b"><span id="army-b">0单位 · 0体力</span><strong>B方</strong><span class="team-dot"></span></div>
+      </div>
+      <div class="board-shell">
+        <div class="column-labels" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+        <div id="board" class="board" role="group" aria-label="6列6行棋盘，左侧A方，右侧B方"></div>
+        <svg id="fx" class="fx" aria-hidden="true" viewBox="0 0 600 600"></svg>
+      </div>
+      <div class="arena-caption"><span id="instruction">选单位后点空格摆阵；点已有单位可编辑，拖动可换位置。</span><span class="board-size">6 × 6</span></div>
+      <div id="notice" class="notice" role="status" aria-live="polite">请在左右半场各摆至少1个单位，再开始战斗。</div>
+      <div class="battle-controls" id="battle-controls" hidden>
+        <button id="step">下一步</button><button id="replay">原阵重赛</button><button id="edit">返回摆阵</button>
+        <span id="result-summary" class="result-summary"></span>
+      </div>
+      <div id="replay-bar" class="replay-bar" hidden><label for="timeline">复盘</label><input id="timeline" type="range" min="0" max="0" value="0"><span id="timeline-label">开局</span><button id="latest">最新</button></div>
+      <details class="rules-note"><summary>测试规则</summary><p>固定伤害，不掷骰；每方每回合最多3次普通攻击，每个单位最多移动一次、攻击一次。步兵追击弓兵，不后退；弓兵仍可风筝。防御每次抵消等量伤害，最低为0。掩体默认3血，归属所在半场：己方射击可穿过，敌方射击被挡住；双方移动都不能穿过，可攻击摧毁。掩体不会移动或攻击，也不计入胜负所需消灭的作战单位。墙阻挡双方移动与射线，不可摧毁。范围大于1时沿横竖直线攻击，穿过己方单位，敌军阻挡射线。消灭全部敌军获胜；重复局面或100回合上限判和。费用仅用于记录阵型成本，不限制自由摆阵。</p></details>
+    </section>
+    <aside class="inspector panel">
+      <div id="editor">
+        <div class="panel-heading"><h2>单位编辑</h2><span id="selection-label" class="micro">步兵模板</span></div>
+        <form id="unit-form">
+          <label class="field full">单位名称<input id="unit-name" maxlength="24" value="步兵" required></label>
+          <div class="stat-fields">
+            <label class="field">攻击<input id="unit-atk" type="number" min="0" max="20" step="1" value="2" required></label>
+            <label class="field">防御<input id="unit-defense" type="number" min="0" max="20" step="1" value="0" required></label>
+            <label class="field">体力<input id="unit-hp" type="number" min="1" max="40" step="1" value="4" required></label>
+            <label class="field">范围<input id="unit-range" type="number" min="1" max="8" step="1" value="1" required></label>
+            <label class="field">移动<input id="unit-move" type="number" min="0" max="8" step="1" value="1" required></label>
+          </div>
+          <label class="invincible-toggle"><input id="unit-invincible" type="checkbox" disabled aria-describedby="invincible-hint">无敌（99体力）</label>
+          <p id="invincible-hint" class="micro">点选棋子后开启。胜利时只统计无敌单位掉血；关闭后恢复原体力。</p>
+          <div class="formula-box"><span class="micro">你的乘法分数</span><output id="unit-score">8.00</output><small>（范围＋1）÷2 ×（移动＋2）÷3 × 攻击 × 体力</small></div>
+          <button id="apply-unit" type="submit" class="secondary" disabled>应用到此单位</button>
+          <button id="save-unit" type="button" class="primary">另存为测试单位</button>
+          <button id="fork-unit" type="button">复制当前单位</button>
+          <button id="remove-unit" type="button" disabled>移除此单位</button>
+          <p class="micro editor-note">改动可只应用到所选棋子；另存后成为可反复摆放的新模板。防御不计入上面的乘法分数。</p>
+        </form>
+      </div>
+      <div class="report-heading"><h2>行动记录</h2><span id="log-count" class="micro">0步</span></div>
+      <div class="battle-totals" id="battle-totals" hidden><div><span class="a-text">A方输出</span><strong id="damage-a">0</strong></div><div><span class="b-text">B方输出</span><strong id="damage-b">0</strong></div></div>
+      <section id="invincible-report" class="invincible-report" hidden aria-label="胜利时无敌单位掉血统计">
+        <div class="invincible-report-heading"><span>无敌单位掉血 · 胜利结算</span><strong id="invincible-loss-total">0</strong></div>
+        <p id="invincible-loss-sides" class="micro"></p>
+        <ol id="invincible-loss-list" class="invincible-loss-list"></ol>
+      </section>
+      <ol id="log" class="log" aria-label="逐步战报"><li class="empty-log">布好阵型后，两个AI会在这里逐条记录移动、攻击与阵亡。</li></ol>
+      <button id="download-log" class="log-download" hidden>下载完整战报</button>
+    </aside>
+  </main>
+  <footer class="footer"><span><i class="team-dot a-dot"></i> 左三列归A方 <span class="footer-divider">／</span><i class="team-dot b-dot"></i> 右三列归B方</span><span id="phase-label">准备阶段 · 三卡、掩体与测试单位</span></footer>
+  <script id="lab-rules">/* LAB_RULES */</script>
+  <script id="lab-ai">/* LAB_AI */</script>
+  <script>/* LAB_APP */</script>
+</body>
+</html>
